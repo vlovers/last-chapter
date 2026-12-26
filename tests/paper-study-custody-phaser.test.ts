@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { reveal } from './helpers/browse-choices';
 import { FiveDayStory } from '../src/phaser/five-day-story';
 import { SAVE_KEY, decodeSave, encodeSave } from '../src/game/save';
 
@@ -28,14 +29,9 @@ function openFinale(flags: string[], node = 'gathering') {
 }
 
 function choosePaged(story: FiveDayStory, id: string) {
-  for (let page = 0; page < 80; page++) {
-    const choices = story.open().choices;
-    expect(choices.length).toBeLessThanOrEqual(4);
-    if (choices.some((choice) => choice.id === id)) return story.choose(id);
-    expect(choices.some((choice) => choice.id === '__more_choices')).toBe(true);
-    story.choose('__more_choices');
-  }
-  throw new Error(`Missing paginated option: ${id}`);
+  expect(reveal(story, id), `Missing paginated option: ${id}`).toBe(true);
+  expect(story.open().choices.length).toBeLessThanOrEqual(4);
+  return story.choose(id);
 }
 
 describe('Phaser: manuscript custody after the fifth-day resolution', () => {
@@ -54,14 +50,8 @@ describe('Phaser: manuscript custody after the fifth-day resolution', () => {
     expect(saved?.flags).toContain('final_paper_study_access_declined');
     expect(saved?.flags).not.toContain('final_paper_study_done');
     const restored = new FiveDayStory();
-    for (let page = 0; page < 80; page++) {
-      const choices = restored.open().choices;
-      expect(choices.length).toBeLessThanOrEqual(4);
-      expect(choices.some((choice) => choice.id === 'paper-study-permission')).toBe(false);
-      expect(choices.some((choice) => choice.id === 'paper-study')).toBe(false);
-      if (!choices.some((choice) => choice.id === '__more_choices')) break;
-      restored.choose('__more_choices');
-    }
+    expect(reveal(restored, 'paper-study-permission')).toBe(false);
+    expect(reveal(restored, 'paper-study')).toBe(false);
   });
 
   it('retains Iris permission after reload in the middle of the examination', () => {

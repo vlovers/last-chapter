@@ -84,3 +84,11 @@ Frank's position and ambient timer are deliberately transient. Reloading restore
 narrative progress and starts him at his valid favorite location. His `met_frank`
 fact remains persistent. Existing `clue_bookmark` discoveries remain readable;
 new bookmarks come from exploring the window display, independently of the cat.
+
+## Day 4 preparation evening
+
+`day4-evening` is an additional stage between `day4-leo` and `day4-complete`; the
+version stays 1. Closing it adds the flag `evening_preparation_done` and stores the
+usual Day 4 checkpoint. Older saves load unchanged: without the flag, the scenes that
+moved to this evening remain available on Day 5. A game build without this stage
+cannot open a save made during the evening itself.

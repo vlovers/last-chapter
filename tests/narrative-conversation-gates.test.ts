@@ -98,7 +98,7 @@ describe('conversational pacing and continuity', () => {
     ['Mara respected', maraDecision, 'greet', 'mara_letter_privacy_respected', 'Дякую'],
     ['Leo pressured', leoDecision, 'welcome', 'leo_letter_pressured_day4', 'не передавай'],
     ['Leo respected', leoDecision, 'welcome', 'leo_letter_consent_respected', 'Дякую'],
-    ['Iris breach', irisDecision, 'welcome', 'iris_letter_breach_admitted', 'ти відкрив лист'],
+    ['Iris breach', irisDecision, 'welcome', 'iris_letter_breach_admitted', 'відкритий лист'],
     ['Anna pressured', annaVisit, 'hello', 'anna_rumor_pressed', 'Томаса'],
     ['Nora pressured', noraVisit, 'hello', 'nora_confidentiality_pressed', 'не розповідатиму'],
   ] as const)('%s changes the next everyday conversation', (_name, story, hub, flag, phrase) => {
@@ -114,7 +114,7 @@ describe('conversational pacing and continuity', () => {
       'greet',
       'mara_letter_pressured',
       'mara_letter_privacy_respected',
-      'спочатку обіцяв',
+      'Спочатку ти обіцяєш',
     ],
     [
       'Leo',
@@ -122,7 +122,7 @@ describe('conversational pacing and continuity', () => {
       'welcome',
       'leo_letter_pressured_day4',
       'leo_letter_consent_respected',
-      'спершу сказав',
+      'Спершу ти кажеш',
     ],
     [
       'Iris',
@@ -130,23 +130,16 @@ describe('conversational pacing and continuity', () => {
       'welcome',
       'iris_letter_pressured_day4',
       'iris_letter_choice_respected',
-      'знову почав',
+      'знову переконуєш',
     ],
-    [
-      'Anna',
-      annaVisit,
-      'hello',
-      'anna_rumor_pressed',
-      'anna_rumor_boundary',
-      'все одно повернувся',
-    ],
+    ['Anna', annaVisit, 'hello', 'anna_rumor_pressed', 'anna_rumor_boundary', 'ми знову про нього'],
     [
       'Nora',
       noraVisit,
       'hello',
       'nora_confidentiality_pressed',
       'nora_confidentiality_respected',
-      'потім передумав',
+      'ненадовго',
     ],
   ] as const)(
     '%s notices conflicting player choices rather than forgetting them',
@@ -179,7 +172,7 @@ describe('conversational pacing and continuity', () => {
       at(story, 'hello', ['nora_confidentiality_pressed', 'nora_confidentiality_respected']),
     );
     expect(pressured.text).toContain('не розповідатиму');
-    expect(mixed.text).toContain('потім передумав');
+    expect(mixed.text).toContain('ненадовго');
   });
 
   it.each([
@@ -235,7 +228,7 @@ describe('conversational pacing and continuity', () => {
       thomasVisit,
       at(thomasVisit, 'greet', ['thomas_listening_discussed']),
     ).text;
-    expect(line).toContain('думаю над тим');
+    expect(line).toContain('думаю над твоїми словами');
     expect(line).not.toContain('Анна сказала');
     expect(line).not.toContain('лампа тепер працює');
   });

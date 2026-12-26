@@ -97,7 +97,7 @@ describe('Iris evidence follow-up: trust, consent and uncertain clues', () => {
   });
 
   it.each([
-    ['final-iris-evidence-rumor-own', 'final_iris_evidence_rumor_withdrawn', 'зупинив'],
+    ['final-iris-evidence-rumor-own', 'final_iris_evidence_rumor_withdrawn', 'зупиняєш'],
     ['final-iris-evidence-rumor-deflect', 'final_iris_evidence_rumor_defended', 'відмовилася'],
   ])('does not treat speculative gossip as evidence: %s', (option, flag, epilogue) => {
     const state = follow(discovered, [
@@ -115,12 +115,12 @@ describe('Iris evidence follow-up: trust, consent and uncertain clues', () => {
     [
       'final-iris-evidence-own-to-nora',
       'final_iris_evidence_breach_owned_with_nora',
-      'не використовувати нотатки',
+      'нотаток із нього не використає',
     ],
     [
       'final-iris-evidence-stop-asking',
       'final_iris_evidence_breach_boundary_kept',
-      'перестав просити',
+      'вже не просиш',
     ],
   ])('lets the player own a breach without restoring access: %s', (option, flag, epilogue) => {
     const state = follow(

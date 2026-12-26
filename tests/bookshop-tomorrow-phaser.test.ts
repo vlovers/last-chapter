@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { reveal } from './helpers/browse-choices';
 import { FiveDayStory } from '../src/phaser/five-day-story';
 import { SAVE_KEY, decodeSave, encodeSave } from '../src/game/save';
 
@@ -30,19 +31,8 @@ describe('Phaser bookshop tomorrow integration', () => {
     const story = new FiveDayStory();
     expect(story.stage).toBe('day5-reading');
 
-    let found = false;
-    for (let page = 0; page < 30; page++) {
-      const options = story.open().choices;
-      expect(options.length).toBeLessThanOrEqual(4);
-      if (options.some((option) => option.id === 'bookshop-tomorrow')) {
-        found = true;
-        break;
-      }
-      expect(options.some((option) => option.id === '__more_choices')).toBe(true);
-      story.choose('__more_choices');
-    }
-
-    expect(found).toBe(true);
+    expect(reveal(story, 'bookshop-tomorrow')).toBe(true);
+    expect(story.open().choices.length).toBeLessThanOrEqual(4);
     const entry = story.choose('bookshop-tomorrow');
     expect(entry.choices.map((option) => option.id)).toEqual([
       'tomorrow-books-group',

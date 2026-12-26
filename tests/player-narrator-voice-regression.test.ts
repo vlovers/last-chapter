@@ -65,11 +65,11 @@ describe('player-facing Ukrainian narrator voice across the first and final days
       },
       {
         flags: ['anna_heard_rumor_admission'],
-        expected: ['ти підтримав плітку', 'ти говорив з Анною'],
+        expected: ['плітка пішла далі й від тебе', 'вашу з Анною розмову'],
       },
       {
         flags: ['thomas_heard_rumor_apology'],
-        expected: ['твоє вибачення', 'ти йому сказав'],
+        expected: ['твоє вибачення', 'саме він почув'],
       },
     ];
     for (const { flags, expected } of cases) {

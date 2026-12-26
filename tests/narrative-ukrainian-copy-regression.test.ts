@@ -23,6 +23,7 @@ const playablePreFinaleStages = [
   'day4-iris',
   'day4-mara',
   'day4-leo',
+  'day4-evening',
 ] as const satisfies readonly ChapterStage[];
 
 const revisedFinaleScenes = [

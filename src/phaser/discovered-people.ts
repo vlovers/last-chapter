@@ -35,6 +35,7 @@ const lastVisitor: Record<ChapterStage, number> = {
   'day4-iris': 7,
   'day4-mara': 7,
   'day4-leo': 7,
+  'day4-evening': 7,
   'day4-complete': 7,
   'day5-reading': 7,
   'season-complete': 7,

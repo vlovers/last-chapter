@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { reveal } from './helpers/browse-choices';
 import { FiveDayStory } from '../src/phaser/five-day-story';
 import { seasonEnding } from '../src/game/endings';
 import { SAVE_KEY, decodeSave, encodeSave } from '../src/game/save';
@@ -31,14 +32,9 @@ function openFinale(flags: string[]) {
 }
 
 function choosePaged(story: FiveDayStory, id: string) {
-  for (let page = 0; page < 80; page++) {
-    const choices = story.open().choices;
-    expect(choices.length).toBeLessThanOrEqual(4);
-    if (choices.some((choice) => choice.id === id)) return story.choose(id);
-    expect(choices.some((choice) => choice.id === '__more_choices')).toBe(true);
-    story.choose('__more_choices');
-  }
-  throw new Error(`Missing paginated option: ${id}`);
+  expect(reveal(story, id), `Missing paginated option: ${id}`).toBe(true);
+  expect(story.open().choices.length).toBeLessThanOrEqual(4);
+  return story.choose(id);
 }
 
 describe('Phaser: under-the-lamp manuscript study', () => {
@@ -64,23 +60,12 @@ describe('Phaser: under-the-lamp manuscript study', () => {
 
     const restored = new FiveDayStory();
     expect(restored.stage).toBe('day5-reading');
-    for (let page = 0; page < 80; page++) {
-      const choices = restored.open().choices;
-      expect(choices.length).toBeLessThanOrEqual(4);
-      expect(choices.some((choice) => choice.id === 'paper-study')).toBe(false);
-      if (!choices.some((choice) => choice.id === '__more_choices')) break;
-      restored.choose('__more_choices');
-    }
+    expect(reveal(restored, 'paper-study')).toBe(false);
   });
 
   it('does not show the scene before both manuscript and ledger evidence exist', () => {
     const story = openFinale(['final_chapter_evidence_reviewed']);
-    for (let page = 0; page < 80; page++) {
-      const choices = story.open().choices;
-      expect(choices.some((choice) => choice.id === 'paper-study')).toBe(false);
-      if (!choices.some((choice) => choice.id === '__more_choices')) break;
-      story.choose('__more_choices');
-    }
+    expect(reveal(story, 'paper-study')).toBe(false);
   });
 
   it.each([
@@ -96,26 +81,8 @@ describe('Phaser: under-the-lamp manuscript study', () => {
       'final_provenance_iris_custody',
       boundary,
     ]);
-    const seenPages = new Set<string>();
-    let reachedEnd = false;
-    for (let page = 0; page < 80; page++) {
-      const choices = story.open().choices;
-      const signature = choices.map((choice) => choice.id).join('|');
-      if (seenPages.has(signature)) {
-        reachedEnd = true;
-        break;
-      }
-      seenPages.add(signature);
-      expect(choices.length).toBeLessThanOrEqual(4);
-      expect(choices.some((choice) => choice.id === 'paper-study')).toBe(false);
-      expect(choices.some((choice) => choice.id === 'paper-study-permission')).toBe(false);
-      if (!choices.some((choice) => choice.id === '__more_choices')) {
-        reachedEnd = true;
-        break;
-      }
-      story.choose('__more_choices');
-    }
-    expect(reachedEnd).toBe(true);
+    expect(reveal(story, 'paper-study')).toBe(false);
+    expect(reveal(story, 'paper-study-permission')).toBe(false);
   });
 
   it('still presents the consent request through the paginated finale when trust is intact', () => {

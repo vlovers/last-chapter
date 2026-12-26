@@ -57,13 +57,18 @@ describe('Miller rumor: Iris holds the bookseller accountable', () => {
     expect(finished.flags).toContain('final_miller_rumor_iris_choice');
     expect(finished.flags).not.toContain('final_miller_rumor_corrected_publicly');
     expect(ending.community).toContain('нову плітку');
-    expect(ending.epilogue).toContain('право вирішувати');
+    expect(ending.epilogue).toContain('сама вирішує, як відповідати');
   });
 
   it('remembers deflection and silence as distinct choices without excusing the rumor', () => {
     for (const [choice, flag, dialogue, epilogue] of [
-      ['rumor-deflect', 'final_miller_rumor_deflected', 'Нора чула', 'перекласти провину'],
-      ['rumor-leave', 'final_miller_rumor_avoided', 'чутка залишається', 'не відповів Айріс'],
+      ['rumor-deflect', 'final_miller_rumor_deflected', 'Нора чула', 'Перекласти провину'],
+      [
+        'rumor-leave',
+        'final_miller_rumor_avoided',
+        'чутка залишається',
+        'залишилося без відповіді',
+      ],
     ] as const) {
       const scene = selectOption(finalReading, spreadRumor(), 'miller-rumor-aftermath');
       const result = selectOption(finalReading, scene, choice);

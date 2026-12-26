@@ -192,7 +192,7 @@ try {
       1,
     );
     await page.getByRole('searchbox').fill('');
-    assert.equal(await page.locator('.story-book').count(), 5);
+    assert.equal(await page.locator('.story-book').count(), 8);
     assert.equal(
       await page.evaluate(
         () => document.querySelector('.catalog-search') === window.__qaCatalogSearch,
@@ -397,7 +397,7 @@ try {
       assert.equal(await page.locator('#story-panel[hidden]').count(), 1);
       await page.locator('#catalog-toggle').click();
       assert.equal(await page.getByRole('searchbox').inputValue(), '');
-      assert.equal(await page.locator('.story-book').count(), 5);
+      assert.equal(await page.locator('.story-book').count(), 8);
       assert.equal(
         await page.getByRole('button', { name: 'Усі', exact: true }).getAttribute('aria-pressed'),
         'true',
@@ -462,14 +462,14 @@ try {
     results.push({ width, height, before, stable, overflow });
     await page.close();
   }
-  // Complete real catalog loops for three customers, then all 19 narrative checkpoints.
+  // Complete real catalog loops for three customers, then all 20 narrative checkpoints.
   page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(base);
   await page.getByRole('button', { name: 'Відчинити книгарню' }).click();
   const visited = [],
     orders = [];
-  for (let step = 0; step < 19; step++) {
+  for (let step = 0; step < 20; step++) {
     if (await page.evaluate(() => window.__lastChapterStory.actor === 'mara')) {
       // On phones the Mara button is the final toolbar action. A former
       // last-child CSS rule hid it entirely, cutting off optional dialogue.
@@ -597,7 +597,7 @@ try {
       throw Error('Missing route ' + stage);
     });
     visited.push(plan.stage);
-    console.log(`Mobile QA story checkpoint ${step + 1}/19: ${plan.stage}`);
+    console.log(`Mobile QA story checkpoint ${step + 1}/20: ${plan.stage}`);
     for (const id of plan.route) await choose(page, id);
     if (plan.service) {
       await page.locator('#browse-order').click();
@@ -607,7 +607,7 @@ try {
         await page
           .getByRole('button', { name: 'Запропонувати «Скляна станція»', exact: true })
           .click();
-        await page.getByText('Шукаємо далі', { exact: true }).waitFor();
+        await page.getByText('Не цього разу', { exact: true }).waitFor();
         const save = await page.evaluate(() => localStorage.getItem('last-chapter:save:v1'));
         await page.reload();
         await page.getByRole('button', { name: 'Відчинити книгарню' }).click();
@@ -620,7 +620,7 @@ try {
         anna: 'Мапи незавершених доріг',
       }[plan.stage];
       await page.getByRole('button', { name: `Запропонувати «${title}»`, exact: true }).click();
-      await page.getByText('Замовлення виконано', { exact: true }).waitFor();
+      await page.getByText('Книжку взято', { exact: true }).waitFor();
       await shot(page, `order-${plan.stage}`);
       orders.push({
         stage: plan.stage,
@@ -752,6 +752,7 @@ try {
     'day4-iris',
     'day4-mara',
     'day4-leo',
+    'day4-evening',
     'day4-complete',
     'day5-reading',
     'season-complete',

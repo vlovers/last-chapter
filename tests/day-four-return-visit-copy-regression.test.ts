@@ -81,7 +81,7 @@ describe('day-four return visits remember what the characters already know', () 
       flags: ['saw_envelope', 'iris_letter_choice_respected', 'iris_letter_pressured_day4'],
     };
     const text = currentNode(irisDecision, state).text;
-    expect(text).toContain('а потім знову почав переконувати');
+    expect(text).toContain('а потім знову переконуєш');
     expect(text).toContain('лист сьогодні не обговорюємо');
     expect(availableOptions(irisDecision, state).map((option) => option.id)).not.toContain(
       'letter',

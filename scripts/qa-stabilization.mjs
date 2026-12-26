@@ -138,15 +138,11 @@ try {
         return books.find((book) => book.id === id).title;
       }, book);
       await page.getByRole('button', { name: `Запропонувати «${title}»`, exact: true }).tap();
-      await page
-        .getByText(expected ? 'Замовлення виконано' : 'Шукаємо далі', { exact: true })
-        .waitFor();
+      await page.getByText(expected ? 'Книжку взято' : 'Не цього разу', { exact: true }).waitFor();
       const saved = await page.evaluate(() => localStorage.getItem('last-chapter:save:v1'));
       await page.keyboard.press('Escape');
       await page.locator('#catalog-toggle').click();
-      await page
-        .getByText(expected ? 'Замовлення виконано' : 'Шукаємо далі', { exact: true })
-        .waitFor();
+      await page.getByText(expected ? 'Книжку взято' : 'Не цього разу', { exact: true }).waitFor();
       assert.equal((await state(page)).orders, expected ? 1 : 0);
       // A new page in the same context reads saved progress without resetting fixtures.
       await page.close();
@@ -155,9 +151,7 @@ try {
       await enter(page);
       assert.equal(await page.evaluate(() => localStorage.getItem('last-chapter:save:v1')), saved);
       await page.locator('#catalog-toggle').click();
-      await page
-        .getByText(expected ? 'Замовлення виконано' : 'Шукаємо далі', { exact: true })
-        .waitFor();
+      await page.getByText(expected ? 'Книжку взято' : 'Не цього разу', { exact: true }).waitFor();
       if (expected) {
         assert.equal(
           await page.getByRole('button', { name: 'Запропонувати', exact: false }).count(),
@@ -192,7 +186,7 @@ try {
         assert.equal((await state(page)).orders, 1);
       } else {
         await page.getByRole('button', { name: `Запропонувати «${title}»`, exact: true }).tap();
-        await page.getByText('Шукаємо далі', { exact: true }).waitFor();
+        await page.getByText('Не цього разу', { exact: true }).waitFor();
         assert.equal((await state(page)).orders, 0);
       }
       if (book === 'letters')

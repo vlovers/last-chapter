@@ -698,7 +698,7 @@ export function mountStoryPanels(story: FiveDayStory): () => void {
         result.setAttribute('role', 'status');
         result.append(
           element('p', reaction.text),
-          element('strong', reaction.accepted ? 'Замовлення виконано' : 'Шукаємо далі'),
+          element('strong', reaction.accepted ? 'Книжку взято' : 'Не цього разу'),
         );
         if (reaction.accepted) {
           const resume = element('button', 'Продовжити розмову');
@@ -725,6 +725,24 @@ export function mountStoryPanels(story: FiveDayStory): () => void {
             panel.querySelector<HTMLButtonElement>('.panel-close')?.focus();
           });
           brief.append(clarify);
+        }
+        if (request.observations) {
+          const noticed = element('div', '', 'request-observations');
+          noticed.append(element('strong', 'Що впадає в око'));
+          const list = element('ul', '');
+          for (const text of request.observations) list.append(element('li', text));
+          if (!request.observations.length)
+            list.append(element('li', 'Поки що тільки те, що він сказав сам.'));
+          // Noticing more is part of choosing: the way back to the talk stays in reach.
+          const talk = element('button', 'Повернутися до розмови');
+          talk.type = 'button';
+          talk.addEventListener('click', () => {
+            mode = null;
+            refresh();
+            window.dispatchEvent(new Event('last-chapter:continue'));
+          });
+          noticed.append(list, talk);
+          brief.append(noticed);
         }
         panel.append(brief);
       }

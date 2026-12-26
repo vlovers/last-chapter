@@ -59,7 +59,7 @@ it.each([
     'final_miller_rumor_corrected_publicly',
     'Дехто вже пішов',
   ],
-  ['blame shifted', ['rumor-deflect'], 'final_miller_rumor_deflected', 'перекласти провину'],
+  ['blame shifted', ['rumor-deflect'], 'final_miller_rumor_deflected', 'Перекласти провину'],
 ] as const)(
   'retains the consequences of a new false report: %s',
   (_name, response, flag, ending) => {
@@ -85,7 +85,7 @@ it.each([
 );
 
 it.each([
-  ['final-eleanor-memory-accuse', 'final_eleanor_memory_public_accusation', 'пригрозив'],
+  ['final-eleanor-memory-accuse', 'final_eleanor_memory_public_accusation', 'прозвучала погроза'],
   ['final-eleanor-memory-record-gap', 'final_eleanor_memory_gap_recorded', 'порожній рядок'],
 ] as const)(
   'keeps Eleanor’s uncertain call distinct from the player’s %s',
@@ -121,6 +121,6 @@ it('lets an actual rumor amplifier admit it publicly without erasing the origina
     harness.choose(id);
   expect(harness.chapter().flags).toContain('rumor_amplified');
   expect(harness.chapter().flags).toContain('final_player_rumor_owned');
-  expect(harness.game.open().text).toContain('Анна й Томас почули, що ти сам підтримав чутку');
+  expect(harness.game.open().text).toContain('Анна й Томас почули, що чутка йшла й від тебе');
   expect(harness.game.stage).toBe('season-complete');
 });

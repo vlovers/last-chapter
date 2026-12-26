@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { reveal } from './helpers/browse-choices';
 import { FiveDayStory } from '../src/phaser/five-day-story';
 import { seasonEnding } from '../src/game/endings';
 import { SAVE_KEY, decodeSave, encodeSave } from '../src/game/save';
@@ -17,14 +18,7 @@ Object.defineProperty(globalThis, 'localStorage', {
 afterEach(() => values.clear());
 
 function findLastCopy(story: FiveDayStory) {
-  for (let page = 0; page < 50; page++) {
-    const choices = story.open().choices;
-    expect(choices.length).toBeLessThanOrEqual(4);
-    if (choices.some((choice) => choice.id === 'last-copy')) return;
-    expect(choices.some((choice) => choice.id === '__more_choices')).toBe(true);
-    story.choose('__more_choices');
-  }
-  throw new Error('Last-copy scene missing from Phaser finale menu');
+  expect(reveal(story, 'last-copy'), 'Last-copy scene missing from the finale').toBe(true);
 }
 
 function startAtFinale() {
@@ -65,13 +59,7 @@ describe('Phaser: last copy is a playable optional subplot', () => {
 
     const restored = new FiveDayStory();
     expect(restored.stage).toBe('day5-reading');
-    for (let page = 0; page < 50; page++) {
-      const choices = restored.open().choices;
-      expect(choices.length).toBeLessThanOrEqual(4);
-      expect(choices.some((choice) => choice.id === 'last-copy')).toBe(false);
-      if (!choices.some((choice) => choice.id === '__more_choices')) break;
-      restored.choose('__more_choices');
-    }
+    expect(reveal(restored, 'last-copy')).toBe(false);
   });
 
   it('supports a consent-based delayed gift without changing the manuscript case', () => {

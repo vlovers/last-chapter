@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { finalReading } from '../src/content/day-five';
 import { availableOptions } from '../src/game/dialogue';
 import { encodeSave, SAVE_KEY } from '../src/game/save';
+import { choiceScreens, visibleReplies } from './helpers/browse-choices';
 import { FiveDayStory } from '../src/phaser/five-day-story';
 
 function storage() {
@@ -46,39 +47,19 @@ describe('Finale UI pagination and save regression', () => {
       const { local, story, initial } = savedFinale(flags);
       const expected = availableOptions(finalReading, initial.dialogue).map((option) => option.id);
       const pageable = expected.filter((id) => id !== 'close');
-      const pageCount = pageable.length <= 2 ? 1 : 1 + Math.ceil((pageable.length - 2) / 3);
       const originalSave = local.getItem(SAVE_KEY);
-      expect(pageCount).toBeGreaterThan(1);
-
-      const seen: string[] = [];
-      const firstPage = story.open().choices.map((choice) => choice.id);
-      expect(firstPage).toContain('close');
-      for (let page = 0; page < pageCount; page++) {
-        const choices = story.open().choices;
-        const ids = choices.map((choice) => choice.id);
-        const offset = page === 0 ? 0 : 2 + (page - 1) * 3;
-        const size = page === 0 ? 2 : 3;
-        expect(ids.length, `page ${page} has too many buttons`).toBeLessThanOrEqual(4);
-        expect(ids.filter((id) => id !== '__more_choices' && id !== 'close')).toEqual(
-          pageable.slice(offset, offset + size),
-        );
-        expect(ids.filter((id) => id === 'close')).toHaveLength(page === 0 ? 1 : 0);
-        expect(ids).toContain('__more_choices');
-        if (page === pageCount - 1) {
-          expect(choices.find((choice) => choice.id === '__more_choices')?.label).toBe(
-            '↩ На початок списку',
-          );
-        }
-        seen.push(...ids.filter((id) => id !== '__more_choices' && id !== 'close'));
-        story.choose('__more_choices');
-        expect(local.getItem(SAVE_KEY), 'Paging must not rewrite the story save').toBe(
+      const firstScreen = story.open().choices.map((choice) => choice.id);
+      expect(firstScreen).toContain('close');
+      for (const view of choiceScreens(story)) {
+        expect(view.choices.length, 'too many buttons').toBeLessThanOrEqual(4);
+        expect(local.getItem(SAVE_KEY), 'Browsing must not rewrite the story save').toBe(
           originalSave,
         );
       }
-
-      expect(seen).toEqual(pageable);
+      const seen = visibleReplies(story).filter((id) => id !== 'close');
+      expect([...seen].sort()).toEqual([...pageable].sort());
       expect(new Set(seen).size).toBe(pageable.length);
-      expect(story.open().choices.map((choice) => choice.id)).toEqual(firstPage);
+      expect(story.open().choices.map((choice) => choice.id)).toEqual(firstScreen);
       expect(story.stage).toBe('day5-reading');
     });
   }
@@ -98,20 +79,14 @@ describe('Finale UI pagination and save regression', () => {
   it('restores the first page without losing dialogue flags or the closing action', () => {
     const { local, story, initial } = savedFinale(allPrerequisites);
     const firstPage = story.open().choices.map((choice) => choice.id);
-    story.choose('__more_choices');
+    story.choose('__place_table');
     expect(story.open().choices.map((choice) => choice.id)).not.toEqual(firstPage);
 
     const restored = new FiveDayStory();
     expect(restored.open().choices.map((choice) => choice.id)).toEqual(firstPage);
     expect(local.getItem(SAVE_KEY)).toBe(encodeSave(initial));
 
-    const expected = availableOptions(finalReading, initial.dialogue).map((option) => option.id);
-    const pageable = expected.filter((id) => id !== 'close');
-    const maxPages = pageable.length <= 2 ? 1 : 1 + Math.ceil((pageable.length - 2) / 3);
-    for (let page = 0; page < maxPages; page++) {
-      expect(restored.open().choices.length).toBeLessThanOrEqual(4);
-      restored.choose('__more_choices');
-    }
+    for (const view of choiceScreens(restored)) expect(view.choices.length).toBeLessThanOrEqual(4);
     expect(restored.open().choices.map((choice) => choice.id)).toEqual(firstPage);
     expect(firstPage).toContain('close');
     restored.choose('close');

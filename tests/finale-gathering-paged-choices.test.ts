@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { finalReading } from '../src/content/day-five';
 import { availableOptions, startDialogue, type DialogueState } from '../src/game/dialogue';
 import { decodeSave, encodeSave, SAVE_KEY } from '../src/game/save';
+import { choiceScreens, isNavigation, reveal } from './helpers/browse-choices';
 import { FiveDayStory } from '../src/phaser/five-day-story';
 
 const gathering = finalReading.nodes.find((node) => node.id === 'gathering');
@@ -30,30 +31,16 @@ function openAtGathering(flags: readonly string[]) {
 }
 
 function walkEveryPage(story: FiveDayStory) {
-  const firstPage = story.open().choices.map((choice) => choice.id);
-  const visitedPages = new Set<string>();
+  const first = story.open().choices.map((choice) => choice.id);
+  expect(first).toContain('close');
   const authored: string[] = [];
-  let returnedToFirst = false;
-
-  for (let step = 0; step < 100; step++) {
-    const ids = story.open().choices.map((choice) => choice.id);
-    const pageKey = JSON.stringify(ids);
-    if (visitedPages.has(pageKey)) {
-      expect(ids).toEqual(firstPage);
-      returnedToFirst = true;
-      break;
-    }
-    visitedPages.add(pageKey);
+  for (const view of choiceScreens(story)) {
+    const ids = view.choices.map((choice) => choice.id);
     expect(ids.length).toBeLessThanOrEqual(4);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.includes('close')).toBe(visitedPages.size === 1);
-    authored.push(...ids.filter((id) => id !== 'close' && id !== '__more_choices'));
-    if (!ids.includes('__more_choices')) break;
-    story.choose('__more_choices');
+    authored.push(...ids.filter((id) => id !== 'close' && !isNavigation(id)));
   }
-
-  expect(visitedPages.size).toBeLessThan(0 + 100);
-  if (visitedPages.size > 1) expect(returnedToFirst).toBe(true);
+  expect(story.open().choices.map((choice) => choice.id)).toEqual(first);
   expect(new Set(authored).size).toBe(authored.length);
   return authored;
 }
@@ -68,7 +55,7 @@ describe('final gathering: every conditional reply remains reachable on a four-b
       expect(expected).toContain(option.id);
       expect(expected).toContain('close');
       const originalSave = values.get(SAVE_KEY);
-      expect(walkEveryPage(story)).toEqual(expected.filter((id) => id !== 'close'));
+      expect(walkEveryPage(story).sort()).toEqual(expected.filter((id) => id !== 'close').sort());
       expect(values.get(SAVE_KEY)).toBe(originalSave);
       expect(story.open().choices.map((choice) => choice.id)).toContain('close');
     },
@@ -78,17 +65,7 @@ describe('final gathering: every conditional reply remains reachable on a four-b
     '$id: a selected reply survives reload without losing its conditions',
     (option) => {
       const { story, values } = openAtGathering(option.requires ?? []);
-      let found = false;
-      for (let page = 0; page < 100; page++) {
-        const ids = story.open().choices.map((choice) => choice.id);
-        if (ids.includes(option.id)) {
-          found = true;
-          break;
-        }
-        expect(ids).toContain('__more_choices');
-        story.choose('__more_choices');
-      }
-      expect(found).toBe(true);
+      expect(reveal(story, option.id)).toBe(true);
       story.choose(option.id);
       const saved = decodeSave(values.get(SAVE_KEY) ?? '');
       expect(saved?.stage).toBe('day5-reading');

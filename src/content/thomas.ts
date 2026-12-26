@@ -1,4 +1,5 @@
 import type { DialogueStory } from '../game/dialogue';
+import { thomasBookNodes, thomasEnvelopeOption, thomasOrderOption } from './thomas-book';
 
 /** Thomas's counseling is private. The player can challenge gossip without learning confidential details. */
 export const thomasVisit: DialogueStory = {
@@ -11,18 +12,23 @@ export const thomasVisit: DialogueStory = {
         { kind: 'face', actor: 'visitor', direction: 'left' },
       ],
       speaker: 'Оповідач',
-      text: 'Біля прилавка чекає Томас із ящиком інструментів. Надворі вже сухо. «Ви про лампу писали? Поки не вмикайте». З-під кришки ящика стирчить дитяча закладка з драконом.',
+      text: 'Біля прилавка чекає Томас із ящиком інструментів. Надворі вже сухо. «Це тут лампа блимає? Поки не вмикай». З-під кришки ящика стирчить дитяча закладка з драконом.',
       options: [{ id: 'greet', label: 'Привітатися й показати лампу', next: 'greet' }],
     },
     {
       id: 'greet',
+      returnText: [
+        'Томас світить ліхтариком у патрон. «Говори, я слухаю. Руки працюють окремо».',
+        'Томас зачищає дріт і складає обрізки рівним рядком.',
+        'Лампа блимає й гасне. «Це я, — каже Томас. — Не вона».',
+      ],
       mood: 'thoughtful',
       speaker: 'Томас',
       text: '«Контакт відходить. Клему треба замінити». Томас придивляється до лампи, тоді помічає твій погляд на закладці. «Анна дала після читання. Не від дитини забрав, якщо що». Пауза. «Хоча стільці я привіз уже після початку. За це ще маю вибачитися».',
       textWhen: [
         {
           requires: ['thomas_listening_discussed'],
-          text: 'Томас відкладає викрутку. «Я ще думаю над тим, що ти сказав. Зараз не зателефоную Анні посеред ремонту, але до вечора не забуду». Він дивиться на лампу. «І з цією я теж маю закінчити»',
+          text: 'Томас відкладає викрутку. «Я ще думаю над твоїми словами. Зараз не зателефоную Анні посеред ремонту, але до вечора не забуду». Він дивиться на лампу. «І з цією я теж маю закінчити»',
         },
         {
           requires: ['thomas_reflected_on_responsibility'],
@@ -30,6 +36,8 @@ export const thomasVisit: DialogueStory = {
         },
       ],
       options: [
+        thomasEnvelopeOption,
+        thomasOrderOption,
         {
           id: 'repair',
           topic: 'thomas-lamp',
@@ -89,17 +97,18 @@ export const thomasVisit: DialogueStory = {
           label: '«А яка полиця в місті найбільше тебе дратує?»',
           next: 'thomas-crooked-shelf',
         },
-        { id: 'books', label: '«Ви любите читати?»', next: 'books' },
+        { id: 'books', label: '«Ти любиш читати?»', next: 'books' },
         { id: 'anna', label: '«Анна заходила до нас»', next: 'anna' },
         {
           id: 'rumor',
-          label: '«Про вас у місті ходять чутки»',
+          label: '«Про тебе в місті ходять чутки»',
           next: 'rumor',
           requires: ['rumor_heard'],
         },
         { id: 'finish', label: 'Подякувати за візит', next: 'end' },
       ],
     },
+    ...thomasBookNodes,
     {
       id: 'thomas-chairs',
       speaker: 'Томас',
@@ -145,15 +154,15 @@ export const thomasVisit: DialogueStory = {
     {
       id: 'thomas-anna-chairs-reaction',
       speaker: 'Томас',
-      text: 'Томас не відразу відповідає. «Вона розповіла тобі про стільці? Ну, це справедливо. Я обіцяв і не прийшов». Він кладе викрутку поруч із лампою. «Не знаю, що саме ти їй сказав, але тепер принаймні розумію, чому вона сердилася».',
+      text: 'Томас не відразу відповідає. «Вона розповіла тобі про стільці? Ну, це справедливо. Я обіцяв і не прийшов». Він кладе викрутку поруч із лампою. «Не знаю, про що ви говорили, але тепер принаймні розумію, чому вона сердилася».',
       textWhen: [
         {
           requires: ['anna_chairs_player_defended_thomas'],
-          text: '«Ти мене захищав?» Томас дивиться на тебе здивовано. «Дякую, але Анна не просила адвоката. Я теж не просив». Він закриває ящик. «Мабуть, мені варто сказати їй це самому, а не через тебе».',
+          text: '«То ти за мене заступаєшся?» Томас дивиться на тебе здивовано. «Дякую, але Анна не просила адвоката. Я теж не просив». Він закриває ящик. «Мабуть, мені варто сказати їй це самому, а не через тебе».',
         },
         {
           requires: ['anna_chairs_player_heard_anna'],
-          text: '«Ти її вислухав? Добре». Томас крутить у пальцях гвинтик. «Вона не любить, коли хтось одразу починає пояснювати, чому я так учинив. Я теж іноді це роблю. Особливо коли винен».',
+          text: '«Вона тобі виговорилася? Добре». Томас крутить у пальцях гвинтик. «Вона не любить, коли хтось одразу починає пояснювати, чому я так учинив. Я теж іноді це роблю. Особливо коли винен».',
         },
         {
           requires: ['anna_chairs_player_changed_topic'],
@@ -211,7 +220,7 @@ export const thomasVisit: DialogueStory = {
         },
         {
           id: 'thomas-reading-argue',
-          label: '«Я теж розлютився б. Читачеві хочеться дії»',
+          label: '«Мене б це теж розлютило. Хочеться дії»',
           next: 'thomas-reading-result',
           grants: ['thomas_book_ending_disputed'],
         },
@@ -278,7 +287,7 @@ export const thomasVisit: DialogueStory = {
       options: [
         {
           id: 'recommend-back',
-          label: '«Вибір за вами»',
+          label: '«Вибір за тобою»',
           next: 'greet',
           grants: ['thomas_considered_book'],
         },
@@ -307,7 +316,7 @@ export const thomasVisit: DialogueStory = {
       options: [
         {
           id: 'rumor-own-words',
-          label: '«Я теж зробив висновок без доказів. Вибач»',
+          label: '«У мене теж був висновок без доказів. Вибач»',
           next: 'rumor-own-words',
           requires: ['rumor_amplified'],
           unless: ['thomas_heard_rumor_apology'],
@@ -321,7 +330,7 @@ export const thomasVisit: DialogueStory = {
         },
         {
           id: 'rumor-push',
-          label: '«Тоді поясніть, із ким ви зустрічалися»',
+          label: '«Тоді поясни, із ким ти зустрічався»',
           next: 'push',
           grants: ['thomas_privacy_pressed'],
         },
@@ -330,7 +339,7 @@ export const thomasVisit: DialogueStory = {
     {
       id: 'rumor-own-words',
       speaker: 'Томас',
-      text: '«Дякую, що сказали це мені, а не комусь за моєю спиною». Він обережно кладе викрутку. «Але Анна могла почути вашу першу версію. Я не можу зробити вигляд, що її не було».',
+      text: '«Дякую, що кажеш це мені, а не комусь за моєю спиною». Він обережно кладе викрутку. «Але Анна могла почути твою першу версію. Я не можу зробити вигляд, що її не було».',
       options: [
         {
           id: 'rumor-own-words-back',
@@ -386,7 +395,7 @@ export const thomasVisit: DialogueStory = {
       id: 'end',
       staging: [{ kind: 'exit', actor: 'visitor' }],
       speaker: 'Оповідач',
-      text: 'Томас закручує кришку вимикача й кілька разів перевіряє світло. Воно більше не миготить. «Якщо знову почнеться — наберіть. Але до дев’ятої, гаразд?» Він підхоплює ящик і виходить.',
+      text: 'Томас закручує кришку вимикача й кілька разів перевіряє світло. Воно більше не миготить. «Якщо знову почнеться — набери. Але до дев’ятої, гаразд?» Він підхоплює ящик і виходить.',
       options: [],
     },
     {

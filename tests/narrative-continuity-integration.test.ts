@@ -224,8 +224,8 @@ describe('narrative continuity integration: Anna and Thomas', () => {
   });
 
   it.each([
-    ['anna_chairs_player_defended_thomas', 'Ти мене захищав?'],
-    ['anna_chairs_player_heard_anna', 'Ти її вислухав?'],
+    ['anna_chairs_player_defended_thomas', 'То ти за мене заступаєшся?'],
+    ['anna_chairs_player_heard_anna', 'Вона тобі виговорилася?'],
     ['anna_chairs_player_changed_topic', 'Ви говорили про читання?'],
   ])('Thomas remembers Anna conversation stance %s after save/restore', (flag, expected) => {
     let state: DialogueState = {

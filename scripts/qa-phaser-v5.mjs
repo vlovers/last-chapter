@@ -23,7 +23,7 @@ try {
   assert.equal(await page.locator('#story-continue').textContent(), 'День 1 · Пані Міллер');
 
   await page.getByRole('button', { name: 'Каталог книжок' }).click();
-  assert.equal(await page.locator('.story-book').count(), 5);
+  assert.equal(await page.locator('.story-book').count(), 8);
   await page.getByRole('button', { name: 'Детективи' }).click();
   assert.ok((await page.locator('.story-book').count()) > 0);
   await page.keyboard.press('Escape');
@@ -52,7 +52,7 @@ try {
   await page.getByRole('button', { name: 'Нотатник' }).click();
   await page.getByRole('heading', { name: 'Нотатник книгаря' }).waitFor();
 
-  // Walk all 19 stages via reachable terminal routes instead of cycling first options.
+  // Walk all 20 stages via reachable terminal routes instead of cycling first options.
   const walk = await page.evaluate(async () => {
     const { chooseChapterOption, stageStory, startChapter } = await import('/src/game/chapter.ts');
     const { availableOptions } = await import('/src/game/dialogue.ts');
@@ -140,7 +140,7 @@ try {
     return { stage: story.stage, visited: [...visited], progress: story.progress };
   });
   assert.equal(walk.stage, 'season-complete');
-  assert.equal(walk.visited.length, 18);
+  assert.equal(walk.visited.length, 19);
   assert.ok(walk.progress.every((day) => day.status === 'completed'));
   const finalSave = await page.evaluate(() => localStorage.getItem('last-chapter:save:v1'));
   assert.ok(finalSave, 'Completed season must be saved');

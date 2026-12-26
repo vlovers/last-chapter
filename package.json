@@ -23,6 +23,9 @@
     "test:browser:stabilization": "node scripts/qa-stabilization.mjs",
     "test:browser:performance": "node scripts/qa-bookshop-performance.mjs",
     "test:browser:save-recovery": "node scripts/qa-save-recovery.mjs",
+    "playtest": "vite build && vite preview --host --port 4173 --open \"/?playtest\"",
+    "test:browser:playtest": "node scripts/qa-playtest.mjs",
+    "test:browser:book-pilot": "node scripts/qa-book-pilot.mjs",
     "test:browser:ux": "node scripts/qa-ux-ui-production.mjs",
     "test:browser:consolidation": "node scripts/qa-consolidation.mjs"
   },

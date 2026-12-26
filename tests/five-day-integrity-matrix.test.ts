@@ -156,13 +156,13 @@ describe('production five-day integrity matrix', () => {
     [
       'school-chairs-defend',
       'anna_chairs_player_defended_thomas',
-      'Я чув, як ти мене захищав',
-      'Ти тоді заступився за Томаса',
+      'Я чув, ти за мене заступаєшся',
+      'а ти мені — про Томаса',
     ],
     [
       'school-chairs-listen',
       'anna_chairs_player_heard_anna',
-      'Ти її вислухав',
+      'Ти вмієш її слухати',
       'Пам’ятаєш, я розповідала про Емму',
     ],
     [
@@ -221,7 +221,7 @@ describe('production five-day integrity matrix', () => {
       harness.choose(id);
     expect(harness.chapter().flags).not.toContain('final_school_chairs_time_agreed');
     const ending = seasonEnding(harness.chapter());
-    expect(ending.epilogue).toContain('Ти не домовлявся за них');
+    expect(ending.epilogue).toContain('Ніхто не домовлявся за них');
     expect(ending.epilogue).not.toContain('домовилися поговорити вдома');
   });
 
@@ -240,10 +240,10 @@ describe('production five-day integrity matrix', () => {
       harness.choose(id);
     expect(harness.game.open().text).toContain('Розмову про стільці ми ще не закінчили');
     harness.choose('final-at-listen');
-    expect(harness.game.open().text).toContain('дав нам самим розібратися');
+    expect(harness.game.open().text).toContain('ми змогли самі');
     for (const id of ['final-at-done', 'final-at-close-back', 'close', '__advance'])
       harness.choose(id);
-    expect(seasonEnding(harness.chapter()).epilogue).toContain('Ти не домовлявся за них');
+    expect(seasonEnding(harness.chapter()).epilogue).toContain('Ніхто не домовлявся за них');
   });
 
   it('keeps all seven character arcs coherent in one compatible completionist route', () => {
@@ -365,7 +365,7 @@ describe('production five-day integrity matrix', () => {
     expect(harness.chapter().flags).not.toContain('final_player_rumor_owned');
     const ending = seasonEnding(harness.chapter());
     expect(ending.epilogue).toContain(
-      withdrawn ? 'відразу попросив пані Міллер' : 'За ці слова ще доведеться відповідати',
+      withdrawn ? 'проханням до пані Міллер' : 'За ці слова ще доведеться відповідати',
     );
     expect(ending.letter).not.toContain('відкрив');
   });

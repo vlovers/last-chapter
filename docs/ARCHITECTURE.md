@@ -54,3 +54,7 @@ entry loads that UI. New gameplay belongs in the canonical modules above.
 ## Optional Oliver dialogue
 
 `src/game/optional-oliver.ts` gates the authored Day 2 graph without advancing the main chapter. `FiveDayStory` persists only its completion flag through the existing save codec. The existing story reading panel owns presentation, focus, world-input blocking and same-page session lifetime. Closing the panel suspends the session in memory; new game or leaving Day 2 discards it. Full reload does not restore an unfinished session.
+
+Group scenes: `src/game/ensemble.ts` is the pure list of who is present and where;
+`public/phaser-prototype/ensemble.js` owns the sprites. Neither affects story state or
+saves. `src/game/gathering-places.ts` groups finale replies for presentation only.

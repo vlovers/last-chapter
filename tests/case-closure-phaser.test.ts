@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { reveal } from './helpers/browse-choices';
 import { FiveDayStory } from '../src/phaser/five-day-story';
 import { seasonEnding } from '../src/game/endings';
 import { SAVE_KEY, decodeSave, encodeSave } from '../src/game/save';
@@ -27,14 +28,8 @@ function loadFinale(flags: string[]) {
   );
   const story = new FiveDayStory();
   expect(story.stage).toBe('day5-reading');
-  for (let page = 0; page < 40; page++) {
-    const choices = story.open().choices;
-    expect(choices.length).toBeLessThanOrEqual(4);
-    if (choices.some((option) => option.id === 'case-closure')) return story;
-    expect(choices.some((option) => option.id === '__more_choices')).toBe(true);
-    story.choose('__more_choices');
-  }
-  throw new Error('Case closure was not reachable from the finale menu');
+  expect(reveal(story, 'case-closure'), 'Case closure must be reachable').toBe(true);
+  return story;
 }
 
 describe('Phaser Lost Pages case conclusion', () => {
@@ -80,13 +75,7 @@ describe('Phaser Lost Pages case conclusion', () => {
 
     const restored = new FiveDayStory();
     expect(restored.stage).toBe('day5-reading');
-    for (let page = 0; page < 40; page++) {
-      const choices = restored.open().choices;
-      expect(choices.length).toBeLessThanOrEqual(4);
-      expect(choices.some((option) => option.id === 'case-closure')).toBe(false);
-      if (!choices.some((option) => option.id === '__more_choices')) break;
-      restored.choose('__more_choices');
-    }
+    expect(reveal(restored, 'case-closure')).toBe(false);
   });
 
   it('does not let a private ledger become an Iris consultation in the game UI', () => {
@@ -164,12 +153,6 @@ describe('Phaser Lost Pages case conclusion', () => {
 
     const restored = new FiveDayStory();
     expect(restored.stage).toBe('day5-reading');
-    for (let page = 0; page < 40; page++) {
-      const choices = restored.open().choices;
-      expect(choices.length).toBeLessThanOrEqual(4);
-      expect(choices.some((option) => option.id === 'case-closure')).toBe(false);
-      if (!choices.some((option) => option.id === '__more_choices')) break;
-      restored.choose('__more_choices');
-    }
+    expect(reveal(restored, 'case-closure')).toBe(false);
   });
 });

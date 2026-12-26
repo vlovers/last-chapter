@@ -4,7 +4,7 @@
 
 - Oliver’s optional Day 2 book conversation, with same-page resume and saved completion.
 - Editorial reading surfaces and navigation, cached autumn decorations and landscape framing.
-- Five-day canonical Phaser game, 19 chapter/checkpoint states, branching Ukrainian conversations and composable endings.
+- Five-day canonical Phaser game, 20 chapter/checkpoint states, branching Ukrainian conversations and composable endings.
 - Three catalog orders across five original books, optional Mara conversations, journal and evidence provenance.
 - Responsive paginated dialogue, keyboard/touch controls, deterministic time/weather, staged character actions and Frank interactions.
 - Versioned saves, legacy migrations, restart/replay, completion ledgers and rejected-save recovery.

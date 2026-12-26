@@ -27,7 +27,7 @@ function setup(stage = 'miller', node = 'order', flags: string[] = []) {
 }
 describe('authored order extension contract', () => {
   it('binds all current orders to the existing catalog and original receipt branches', () => {
-    expect(new Set(customerOrders.map((order) => order.id)).size).toBe(3);
+    expect(new Set(customerOrders.map((order) => order.id)).size).toBe(4);
     for (const order of customerOrders)
       expect(validateOrderDefinition(order, stageStory(order.stage))).toEqual([]);
     const order = customerOrders[0]!;

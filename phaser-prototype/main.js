@@ -2,13 +2,22 @@ import Phaser from 'phaser';
 import './style.css';
 import { FiveDayStory } from '../src/phaser/five-day-story';
 import { mountStoryPanels } from '../src/phaser/story-panels';
+import { isPlaytest, mountPlaytest, selectSaveSlot } from '../src/phaser/playtest';
 
 // Only the canonical route uses the shared five-day narrative.
 if (location.pathname === '/') {
+  // Choose the save slot before the story reads it.
+  const playtest = isPlaytest(location.search);
+  const slotReady = selectSaveSlot(() => localStorage, playtest);
   const story = new FiveDayStory();
   window.__lastChapterStory = story;
   const disposePanels = mountStoryPanels(story);
-  if (import.meta.hot) import.meta.hot.dispose(disposePanels);
+  const disposePlaytest = playtest && slotReady ? mountPlaytest(story) : () => {};
+  if (import.meta.hot)
+    import.meta.hot.dispose(() => {
+      disposePlaytest();
+      disposePanels();
+    });
 }
 
 // Bundle the engine locally; keep the isolated public modules free of production state.

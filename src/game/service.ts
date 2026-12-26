@@ -50,6 +50,36 @@ const orderDefinitions = [
     id: 'letters',
     note: 'Натяк на важливість невисловлених слів.',
   },
+  {
+    flag: 'thomas_book_lamps',
+    customer: 'Томас',
+    id: 'lamps',
+    note: 'Узяв почитати між викликами.',
+  },
+  {
+    flag: 'thomas_book_kitchen',
+    customer: 'Томас',
+    id: 'kitchen',
+    note: 'Узяв почитати між викликами.',
+  },
+  {
+    flag: 'thomas_book_lighthouse',
+    customer: 'Томас',
+    id: 'lighthouse',
+    note: 'Узяв почитати між викликами.',
+  },
+  {
+    flag: 'thomas_book_letters',
+    customer: 'Томас',
+    id: 'letters',
+    note: 'Узяв почитати між викликами.',
+  },
+  {
+    flag: 'thomas_book_roads',
+    customer: 'Томас',
+    id: 'roads',
+    note: 'Узяв почитати між викликами.',
+  },
 ] as const;
 
 /** A receipt is derived from existing narrative flags: old saves remain compatible. */
@@ -65,5 +95,6 @@ export function currentCustomer(stage: ChapterState['stage']): string | null {
   if (stage === 'miller') return 'Пані Міллер';
   if (stage === 'mara') return 'Мара';
   if (stage === 'anna') return 'Анна';
+  if (stage === 'thomas') return 'Томас';
   return null;
 }

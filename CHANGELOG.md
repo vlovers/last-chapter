@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — bookshop pilot
+
+- Add a recommendation pilot for Thomas: observed clues, five unranked books, consequences on Day 4, Day 5 and in the epilogue. See `docs/narrative/BOOK-RECOMMENDATION-PILOT.md`.
+- Add a playtest mode (`/?playtest`) with its own save slot, a jump to Thomas's scene and a local summary.
+- Make the bookseller gender-neutral across narration, replies and epilogues.
+- Show everyone present at the book club, the preparation evening and the finale.
+- Stage Iris and Leo's conversation in front of the player, with the private route kept.
+- Add the Day 4 preparation evening, group finale topics by place, unify «ти»/«ви», and match rain in the text and window.
+
 ## 0.2.0-rc.1 — release candidate, not published
 
 - Integrate Oliver's optional Day 2 conversation, original historical prose, shared accessible reading-panel controls and save-compatible completion.

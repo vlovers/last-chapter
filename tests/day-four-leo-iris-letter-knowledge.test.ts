@@ -171,7 +171,7 @@ describe('Leo respects Iris letter knowledge across day-four conversations', () 
     expect(currentNode(leoDecision, restored!.dialogue).text).toContain(response);
     const options = availableOptions(leoDecision, restored!.dialogue);
     expect(options.map((option) => option.id)).toEqual(['ask-back']);
-    expect(options[0]?.label).toBe('«Зрозумів, рішення за Айріс»');
+    expect(options[0]?.label).toBe('«Зрозуміло, рішення за Айріс»');
     expect(selectOption(leoDecision, restored!.dialogue, 'ask-back').node).toBe('welcome');
   });
 

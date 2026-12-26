@@ -13,6 +13,8 @@ describe('Finale optional scene lifecycle', () => {
         node.options.flatMap((option) => option.grants ?? []),
       ),
     );
+    // Granted by chapter progression when the Day 4 preparation evening closes.
+    grants.add('evening_preparation_done');
     for (const option of gathering.options) {
       if (!option.unless?.length) continue;
       for (const flag of option.unless) {
