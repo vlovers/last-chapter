@@ -41,6 +41,7 @@ import {
 import { availableOptions, currentNode } from '../game/dialogue';
 import { decodeSave, encodeSave, isNewerSaveVersion, SAVE_KEY } from '../game/save';
 import { castMember } from '../game/cast';
+import { actorForSpeaker, ensembleFocus, ensembleFor } from '../game/ensemble';
 import { seasonEnding } from '../game/endings';
 import { inspectShopSpot, shopSpots, type ShopSpotId } from '../game/exploration';
 import { completedOrders } from '../game/service';
@@ -214,6 +215,10 @@ export class FiveDayStory {
   }
   get environment() {
     return storyEnvironment(this.stage, this.chapter.dialogue.node);
+  }
+  /** Everyone visibly present in the current group scene. */
+  get ensemble() {
+    return ensembleFor(this.stage, this.chapter.dialogue.node);
   }
   get visitor(): string {
     return (
@@ -483,6 +488,8 @@ export class FiveDayStory {
       staging: node.staging ?? [],
       mood: node.mood ?? 'quiet',
       speaker: node.speaker,
+      speakerId: actorForSpeaker(node.speaker),
+      focus: ensembleFocus(this.ensemble, node.speaker, node.text),
       text: node.text,
       choices: visibleChoices,
       canRecommend: this.recommendationChoices.length > 0,

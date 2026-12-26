@@ -73,11 +73,11 @@ export const noraVisit: DialogueStory = {
         },
         {
           id: 'nora-lost-umbrella',
-          label: '«Що у вас найчастіше гублять у центрі?»',
+          label: '«Що в тебе найчастіше гублять у центрі?»',
           next: 'nora-lost-umbrella',
         },
-        { id: 'work', label: '«Як вам працюється в громадському центрі?»', next: 'work' },
-        { id: 'bellwick', label: '«Що вам подобається в Беллвіку?»', next: 'bellwick' },
+        { id: 'work', label: '«Як тобі працюється в громадському центрі?»', next: 'work' },
+        { id: 'bellwick', label: '«Що тобі подобається в Беллвіку?»', next: 'bellwick' },
         {
           id: 'rumor',
           label: '«Містом ходять чутки про Томаса»',
@@ -105,7 +105,7 @@ export const noraVisit: DialogueStory = {
       speaker: 'Нора',
       text: '«Читаю по п’ять сторінок у трамваї. Учора заснула над детективом і прокинулася біля ринку». Нора всміхається. «Тож бажано щось без двадцяти підозрюваних».',
       options: [
-        { id: 'books-ask', label: '«Можливо, вам підійде збірка листів?»', next: 'letters' },
+        { id: 'books-ask', label: '«Можливо, тобі підійде збірка листів?»', next: 'letters' },
         { id: 'books-back', label: '«А окрім книжок — як там справи в центрі?»', next: 'work' },
       ],
     },
@@ -116,7 +116,7 @@ export const noraVisit: DialogueStory = {
       options: [
         {
           id: 'letters-back',
-          label: '«Залишу книжку на полиці для вас»',
+          label: '«Залишу книжку на полиці для тебе»',
           next: 'hello',
           grants: ['nora_interested_in_letters'],
         },
@@ -178,7 +178,7 @@ export const noraVisit: DialogueStory = {
         },
         {
           id: 'rumor-push',
-          label: '«Але ж ви можете сказати, чи це правда?»',
+          label: '«Але ж ти можеш сказати, чи це правда?»',
           next: 'refusal',
           grants: ['nora_confidentiality_pressed'],
         },
@@ -187,7 +187,7 @@ export const noraVisit: DialogueStory = {
     {
       id: 'boundary',
       speaker: 'Нора',
-      text: '«Дякую. Я сьогодні наслухалася здогадів ще дорогою сюди». Нора поправляє ремінець торби. «Покажіть щось смішне. Бажано без сусідів, що стежать одне за одним»',
+      text: '«Дякую. Я сьогодні наслухалася здогадів ще дорогою сюди». Нора поправляє ремінець торби. «Покажи щось смішне. Бажано без сусідів, що стежать одне за одним»',
       options: [
         {
           id: 'boundary-back',
@@ -423,7 +423,7 @@ export const noraVisit: DialogueStory = {
         },
         {
           id: 'nora-umbrella-exhibit',
-          label: '«Влаштуйте виставку загублених парасоль»',
+          label: '«Влаштуй виставку загублених парасоль»',
           next: 'nora-umbrella-exhibit',
         },
         {

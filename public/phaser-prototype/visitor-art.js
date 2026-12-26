@@ -63,4 +63,27 @@ export const VISITOR_PALETTES = {
     dark: '#405c58',
     skin: '#dfa98d',
   },
+  // Occasional customers. They have no portrait, journal entry or visitor schedule.
+  ruth: {
+    hair: '#5b4038',
+    hairLight: '#8a6354',
+    coat: '#5f7f8c',
+    light: '#8fb0b8',
+    dark: '#40596a',
+  },
+  sam: {
+    hair: '#8a5a34',
+    hairLight: '#c08a52',
+    coat: '#d6c7a4',
+    light: '#efe3c4',
+    dark: '#a8966f',
+  },
+  reed: {
+    hair: '#8d8a86',
+    hairLight: '#c2beb4',
+    coat: '#6d5a48',
+    light: '#94795d',
+    dark: '#4b3d33',
+  },
 };
+export const GUEST_IDS = ['ruth', 'sam', 'reed'];

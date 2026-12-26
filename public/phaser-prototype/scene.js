@@ -14,7 +14,8 @@ import { openDialogue, dialogueNode, chooseDialogue, validateDialogue } from './
 import { DialogueUI } from './dialogue-ui.js';
 import { Interactions } from './interactions.js';
 import { BookshopAudio } from './audio.js';
-import { VISITOR_IDS } from './visitor-art.js';
+import { VISITOR_IDS, GUEST_IDS } from './visitor-art.js';
+import { createEnsemble } from './ensemble.js';
 import { visitorEntrance } from './visitor-entrances.js';
 import { browsingRoute, visitorApproach, browsingAction } from './visitor-roaming.js';
 import { pauseVisitor, resumeVisitor, shouldBrowse } from './visitor-lifecycle.js';
@@ -65,7 +66,11 @@ class Bookshop extends Phaser.Scene {
       () => this.reduced,
       () => this.frameBudget.reduced,
     );
-    this.characters = createCharacters(this, this.story ? ['player', ...VISITOR_IDS] : undefined);
+    this.characters = createCharacters(
+      this,
+      this.story ? ['player', ...VISITOR_IDS, ...GUEST_IDS] : undefined,
+    );
+    this.ensemble = createEnsemble(this);
     this.visitorBook = createVisitorBook(this);
     this.actorActions = createActorActions(this);
     this.director = createSceneDirector(sceneDirectorDriver(this));
@@ -118,7 +123,9 @@ class Bookshop extends Phaser.Scene {
       const companion =
         ['story', 'mara'].includes(this.activeDialogue?.kind) && this.characters.mara.sprite.visible
           ? this.characters.mara
-          : null;
+          : this.activeDialogue?.kind === 'story'
+            ? this.ensemble.get(this.presentedNode?.focus)
+            : null;
       const reading = frameDialogue(player, companion, camera.width, camera.height, camera.zoom, {
         width: dock.offsetWidth,
         height: sheet,
@@ -174,6 +181,7 @@ class Bookshop extends Phaser.Scene {
     if (this.lastStoryDay !== this.story.day) {
       this.lastStoryDay = this.story.day;
     }
+    this.syncEnsemble();
     this.atmosphere.setEnvironment(this.story.environment);
     const environment = this.story.environment;
     $('#stage').dataset.time = environment.time;
@@ -196,6 +204,15 @@ class Bookshop extends Phaser.Scene {
     $('#stage').dataset.day = String(this.story.day);
     window.__lastChapterRefresh?.();
   }
+  /** Group scenes show everyone who is there; the bookseller joins them once. */
+  syncEnsemble() {
+    const { seats, player } = this.story.ensemble;
+    this.ensemble.sync(seats, this.reduced);
+    const key = player && seats.length ? `${player.x},${player.y}` : null;
+    if (key && key !== this.hostSeat) this.hostPath = findPath(this.characters.player, player);
+    if (!key) this.hostPath = null;
+    this.hostSeat = key;
+  }
   openStory() {
     if (!this.story || !this.canExplore()) return;
     this.roaming = pauseVisitor(this.roaming);
@@ -207,8 +224,10 @@ class Bookshop extends Phaser.Scene {
       // The conversation route takes priority over the entrance animation.
       if (this.orderApproach) this.state = { ...this.state, mara: 'ready' };
     }
-    this.characters.player.direction = facingToward(this.characters.player, this.characters.mara);
-    cueActor(this.characters.mara, 'greet', this.time.now);
+    if (this.story.actor) {
+      this.characters.player.direction = facingToward(this.characters.player, this.characters.mara);
+      cueActor(this.characters.mara, 'greet', this.time.now);
+    }
     this.activeDialogue = { kind: 'story' };
     this.state = transition(this.state, { type: 'open' });
     this.keys.clear();
@@ -367,6 +386,10 @@ class Bookshop extends Phaser.Scene {
       this.cameraLook = null;
       const world = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
       const goal = { x: world.x, y: world.y };
+      if (this.story && this.ensemble.at(goal)) {
+        this.openStory();
+        return;
+      }
       if (!canStand(goal)) {
         this.toast('Тут стоять меблі. Оберіть вільне місце поруч.');
         return;
@@ -741,7 +764,14 @@ class Bookshop extends Phaser.Scene {
           this.interact(spot);
         }
       } else {
-        updateCharacter(player, player, this.reduced);
+        if (this.hostPath?.length)
+          updateCharacter(
+            player,
+            this.reduced ? { ...this.hostPath.at(-1) } : this.follow(player, this.hostPath, amount),
+            this.reduced,
+          );
+        else updateCharacter(player, player, this.reduced);
+        if (this.reduced) this.hostPath = null;
         if (!this.orderApproach)
           updateCharacter(
             mara,
@@ -782,7 +812,21 @@ class Bookshop extends Phaser.Scene {
         this.reduced,
       );
       this.director.update(delta, this.reduced);
-      this.actorActions.update([player, mara], time, this.reduced, speaking ? mara : null);
+      const groupSpeaker = speaking ? this.ensemble.get(this.presentedNode?.speakerId) : null;
+      this.ensemble.update(delta, time, this.reduced, groupSpeaker?.name ?? null);
+      if (this.ensemble.size && this.state.mode === 'dialogue' && !this.hostPath?.length) {
+        const focus = this.ensemble.get(this.presentedNode?.focus);
+        if (focus) {
+          player.direction = facingToward(player, focus, player.direction);
+          updateCharacter(player, player, this.reduced);
+        }
+      }
+      this.actorActions.update(
+        [player, mara, ...this.ensemble.list()],
+        time,
+        this.reduced,
+        groupSpeaker ?? (speaking && this.story.actor ? mara : null),
+      );
       this.frameCamera();
       this.interactions.update(player, mara, this.state);
     } catch (error) {
@@ -810,6 +854,7 @@ class Bookshop extends Phaser.Scene {
     this.frank?.destroy();
     this.visitorBook?.destroy();
     this.actorActions?.destroy();
+    this.ensemble?.destroy();
     this.director?.reset();
     this.dialogue?.destroy();
     this.interactions?.destroy();

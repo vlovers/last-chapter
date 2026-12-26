@@ -58,7 +58,7 @@ export const leoVisit: DialogueStory = {
         },
         {
           id: 'leo-station-funny',
-          label: '«Яка найдивніша річ губилася у ваших потягах?»',
+          label: '«Яка найдивніша річ губилася у твоїх потягах?»',
           next: 'leo-station-funny',
         },
         {
@@ -83,16 +83,16 @@ export const leoVisit: DialogueStory = {
           next: 'leo-honest-talk',
           unless: ['leo_honesty_discussed'],
         },
-        { id: 'mara', label: '«Ви знайомі з Марою з пекарні?»', next: 'mara' },
+        { id: 'mara', label: '«Ти знаєш Мару з пекарні?»', next: 'mara' },
         {
           id: 'letter',
-          label: '«Я знайшов старий лист на ваше ім’я»',
+          label: '«Я знайшов старий лист на твоє ім’я»',
           next: 'letter',
           requires: ['saw_envelope'],
         },
         {
           id: 'finish',
-          label: '«Можете спокійно оглянути полиці»',
+          label: '«Можеш спокійно оглянути полиці»',
           next: 'end',
           repeatability: 'repeatable',
         },
@@ -103,7 +103,7 @@ export const leoVisit: DialogueStory = {
       speaker: 'Лео',
       text: '«Обіцяв Марі зайти до закриття. Хотів попросити її послухати, як я поясню Гаррісу про навчання. Тепер думаю: вона після зміни, а я знову прийду зі своїм розкладом».',
       options: [
-        { id: 'trains-follow', label: '«А куди ви самі хотіли б поїхати?»', next: 'journey' },
+        { id: 'trains-follow', label: '«А куди ти сам хотів би поїхати?»', next: 'journey' },
         leoNightCourseOption,
         { id: 'trains-back', label: '«Про що ще поговоримо?»', next: 'greet' },
       ],
@@ -128,7 +128,7 @@ export const leoVisit: DialogueStory = {
       options: [
         {
           id: 'mara-book',
-          label: '«Вона шукала для вас книжку»',
+          label: '«Вона шукала для тебе книжку»',
           next: 'gift',
           requires: ['mara_talked_about_leo'],
         },
@@ -210,7 +210,7 @@ export const leoVisit: DialogueStory = {
       speaker: 'Лео',
       text: '«Після вечірньої зміни люблю пройтися повз річку. Біля мосту продають суп у паперових стаканах. Мара каже, це найсумніша моя звичка». Лео усміхається. «Але в темряві видно всю станцію. Колись я звідти дивився на потяги й думав, що неодмінно поїду»',
       options: [
-        { id: 'town-follow', label: '«Про що шкодуєте?»', next: 'past' },
+        { id: 'town-follow', label: '«Про що шкодуєш?»', next: 'past' },
         { id: 'town-respect', label: '«Не обов’язково відповідати»', next: 'respect' },
       ],
     },
@@ -221,7 +221,7 @@ export const leoVisit: DialogueStory = {
       options: [
         {
           id: 'past-back',
-          label: '«Дякую, що поділилися»',
+          label: '«Дякую, що поділився»',
           next: 'greet',
           grants: ['leo_spoke_about_past'],
         },
@@ -237,7 +237,7 @@ export const leoVisit: DialogueStory = {
     {
       id: 'letter',
       speaker: 'Лео',
-      text: '«Лист?» Він уважно дивиться на вас. «Звідки він? І чому ви вирішили сказати мені зараз?» Його голос рівний, але він більше не розглядає полиці.',
+      text: '«Лист?» Він уважно дивиться на тебе. «Звідки він? І чому ти вирішив сказати мені зараз?» Його голос рівний, але він більше не розглядає полиці.',
       options: [
         {
           id: 'letter-privacy',
@@ -247,7 +247,7 @@ export const leoVisit: DialogueStory = {
         },
         {
           id: 'letter-pressure',
-          label: '«Вам треба негайно його прочитати»',
+          label: '«Тобі треба негайно його прочитати»',
           next: 'pressure',
           grants: ['leo_letter_pressured'],
         },
@@ -267,7 +267,7 @@ export const leoVisit: DialogueStory = {
         { kind: 'face', actor: 'visitor', direction: 'left' },
       ],
       speaker: 'Лео',
-      text: '«Можливо. Але ви не знаєте, що я маю робити зі своїм минулим». Він відступає від прилавка. «Мені потрібен час».',
+      text: '«Можливо. Але ти не знаєш, що я маю робити зі своїм минулим». Він відступає від прилавка. «Мені потрібен час».',
       options: [{ id: 'pressure-end', label: 'Не наполягати', next: 'end' }],
     },
     {
