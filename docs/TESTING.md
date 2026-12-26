@@ -67,6 +67,13 @@ then terminates only that fixture if the installed browser stalls during cleanup
 
 See [V1 QA record](qa/PHASER-VERTICAL-SLICE-V1.md) for the checks actually executed.
 
+## Playtest mode
+
+`npm run playtest` builds the game and opens `/?playtest`: a new game or Thomas's scene,
+with its own save slot and a summary to copy. See the [guide](playtest/GUIDE.md).
+`npm run test:browser:playtest` checks the tester's path at four sizes and that a
+personal save returns unchanged.
+
 ## Suite selection
 
 | Area                                              | Command                              |
@@ -93,7 +100,8 @@ historical evidence; physical-device, editorial and release gates remain in #42.
 
 ## Gameplay polish V1
 
-`npm run test:browser:polish` runs the canonical five-day UI at desktop, compact
+`npm run test:browser:polish` (`QA_DEVICE=desktop|tablet|mobile|compact` for one device, as CI
+does) runs the canonical five-day UI at desktop, compact
 desktop, tablet and mobile sizes. It verifies optional completion across reload,
 Frank's real movement and petting, pause behavior, no document scrolling, canvas
 alignment and all 20 story stages. See [the QA record](qa/polish-v1/README.md).

@@ -1634,9 +1634,13 @@ body,
 .playtest-summary textarea {
   box-sizing: border-box;
   width: 100%;
-  font:
-    14px/1.5 ui-monospace,
-    monospace;
+  padding: 10px;
+  border: 1px solid #cfba99;
+  background: #fffaf1;
+  color: #352d29;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 1.5;
 }
 /* The landscape phone layout has no masthead; keep the summary within reach. */
 @media (orientation: landscape) and (max-height: 550px) {

@@ -70,5 +70,6 @@ Phones: [portrait](pilot-2026-12/mobile-lighthouse-finale.png), [landscape](pilo
 ## Open
 
 - The prose needs an independent Ukrainian editor.
-- The player is written as a man throughout («приїхав», «знайшов»). Unchanged here; it needs an owner decision.
-- Playtest question: after the season, can players say why they chose that book, and what they would try instead?
+- The bookseller is gender-neutral in narration, replies and epilogues; `tests/player-neutral-address.test.ts` guards it.
+- Playtest: [guide](../playtest/GUIDE.md), [questionnaire](../playtest/QUESTIONNAIRE.md), [what comes next](../design/BOOK-SYSTEM-DESIGN.md).
+- Main question: after the season, can players say why they chose that book, and what they would try instead?
