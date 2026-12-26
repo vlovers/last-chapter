@@ -88,7 +88,7 @@ export function beginPlaytest(start: PlaytestStart, storage: Storage = localStor
 const minutes = (ms: number) => `${Math.max(1, Math.round(ms / 60000))} хв`;
 
 /** What the interviewer needs, in words a tester can check before sharing. */
-export function playtestSummary(log: PlaytestLog, flags: readonly string[], stage: string): string {
+export function playtestSummary(log: PlaytestLog, flags: readonly string[], place: string): string {
   const book = thomasBooks.find((id) => flags.includes(thomasBookFlag(id)));
   const opened = log.steps.find((step) => step.choice === 'thomas-order');
   const given = log.steps.find((step) => step.choice.startsWith('thomas-give-'));
@@ -100,7 +100,7 @@ export function playtestSummary(log: PlaytestLog, flags: readonly string[], stag
     `Початок: ${log.start === 'thomas' ? 'сцена Томаса' : 'нова гра'}`,
     `Час у грі: ${minutes(log.activeMs)}`,
     `Відповідей: ${log.steps.length}`,
-    `Зупинка: ${stage === 'season-complete' ? 'історію завершено' : stage}`,
+    `Де зараз: ${place}`,
     `Книжка для Томаса: ${book ? `«${books.find((item) => item.id === book)!.title}»` : 'не обрано'}`,
     ...(book
       ? [
@@ -170,7 +170,8 @@ export function mountPlaytest(story: FiveDayStory): () => void {
     again.className = 'playtest-again';
     panel.append(again);
   }
-  welcome.append(panel);
+  // The recap is read before the door opens, so it stands above the button.
+  welcome.insertBefore(panel, log?.steps.length === 0 ? welcome.querySelector('#enter') : null);
   if (!log) return () => panel.remove();
 
   // Time counts only while the game is visible.
@@ -222,7 +223,13 @@ export function mountPlaytest(story: FiveDayStory): () => void {
   document.body.append(dialog);
   const open = button('Підсумок плейтесту', () => {
     save();
-    output.value = playtestSummary(log, story.flags, story.stage);
+    output.value = playtestSummary(
+      log,
+      story.flags,
+      story.stage === 'season-complete'
+        ? 'історію завершено'
+        : `день ${story.day}, ${story.visitor}`,
+    );
     dialog.showModal();
   });
   open.className = 'playtest-open';
