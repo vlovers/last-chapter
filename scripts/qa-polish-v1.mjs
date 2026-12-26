@@ -11,6 +11,17 @@ await mkdir(output, { recursive: true });
 const fixture = await launchQaBrowser(chromium);
 const browser = fixture.browser;
 const results = [];
+// CI runs one device per job (QA_DEVICE); without it, all four run in turn.
+const devices = [
+  ['desktop', 1280, 900],
+  ['tablet', 820, 1180],
+  ['mobile', 390, 844],
+  ['compact', 1280, 720],
+];
+const selected = devices.filter(
+  ([device]) => !process.env.QA_DEVICE || device === process.env.QA_DEVICE,
+);
+assert.ok(selected.length, 'Known polish device required: ' + process.env.QA_DEVICE);
 const errors = [];
 let currentPage;
 async function clickStoryContinue(page) {
@@ -114,12 +125,8 @@ async function layout(page) {
   return measured;
 }
 try {
-  for (const [device, width, height] of [
-    ['desktop', 1280, 900],
-    ['tablet', 820, 1180],
-    ['mobile', 390, 844],
-    ['compact', 1280, 720],
-  ]) {
+  for (const [device, width, height] of selected) {
+    const started = Date.now();
     console.log(`Polish QA device: ${device} (${width}x${height})`);
     const page = await browser.newPage({ viewport: { width, height } });
     currentPage = page;
@@ -284,6 +291,7 @@ try {
         throw new Error('No terminal route: ' + stage);
       });
       visited.push(plan.stage);
+      console.log(`Polish QA stage: ${device} / ${plan.stage}`);
       await clickStoryContinue(page);
       await page.locator('#dialogue:not([hidden])').waitFor();
       if (['miller', 'iris', 'eleanor', 'day4-iris', 'day5-reading'].includes(plan.stage)) {
@@ -322,6 +330,9 @@ try {
     assert.equal(new Set(visited).size, 20);
     assert.equal((await sceneSnapshot(page)).failed, false);
     results.push({ device, dimensions, visited });
+    console.log(
+      `Polish QA device done: ${device} in ${Math.round((Date.now() - started) / 1000)}s`,
+    );
     await clickStoryContinue(page);
     await choose(page, '__restart');
     await page.keyboard.press('Escape');

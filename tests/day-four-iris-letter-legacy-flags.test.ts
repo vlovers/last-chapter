@@ -60,7 +60,7 @@ describe('day-four Iris letter legacy flag combinations', () => {
       }
 
       if (admitted) {
-        expect(currentNode(irisDecision, state).text).toMatch(/зізнав|відкрив/);
+        expect(currentNode(irisDecision, state).text).toMatch(/зізнання|відкрито/);
       }
       const returned = selectOption(irisDecision, state, 'letter-back');
       expect(returned.node).toBe('welcome');

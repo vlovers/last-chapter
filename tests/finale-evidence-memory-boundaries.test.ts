@@ -151,7 +151,7 @@ describe('Final evening evidence and memory boundaries', () => {
       ]),
       'final-iris-evidence-topic',
     );
-    expect(currentNode(finalReading, state).text).toContain('відкрив його без дозволу');
+    expect(currentNode(finalReading, state).text).toContain('Твоє зізнання я чула');
     expect(availableOptions(finalReading, state).map((option) => option.id)).toContain(
       'final-iris-evidence-accountability',
     );

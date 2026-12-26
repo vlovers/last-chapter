@@ -66,7 +66,7 @@ describe('Eleanor: flood memory and unresolved evidence', () => {
       'final-eleanor-memory-dates-back',
       'final_eleanor_memory_public_accusation',
       'Ти можеш так сказати',
-      'пригрозив',
+      'прозвучала погроза',
     ],
     [
       'final-eleanor-memory-box',

@@ -75,7 +75,7 @@ const cases: readonly {
     refusal: 'mara_letter_pressured',
     blocked: ['push'],
     safe: ['privacy', 'truth', 'letter-back'],
-    narration: 'Ти обіцяв не втручатися',
+    narration: 'ти обіцяєш не втручатися',
     extraFlags: ['mara_letter_privacy_respected'],
   },
 ];

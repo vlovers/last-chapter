@@ -211,7 +211,7 @@ export class DialogueUI {
         const summary = document.createElement('span');
         summary.textContent = choice.book.blurb;
         const reader = document.createElement('span');
-        reader.textContent = `Кому до душі: ${choice.book.readerFit}`;
+        reader.textContent = choice.book.readerFit;
         const impact = document.createElement('span');
         impact.textContent = `Що може змінитися: ${choice.book.possibleImpact}`;
         detail.append(name, meta);

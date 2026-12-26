@@ -34,7 +34,7 @@ export const irisVisit: DialogueStory = {
       textWhen: [
         {
           requires: ['iris_boundary_respected'],
-          text: 'Айріс розгортає альбом, але залишає одну сторінку прикритою долонею. «Дякую, що не вимагав пояснень про кожен малюнок». Вона показує інший ескіз. «А цей можеш критикувати скільки завгодно».',
+          text: 'Айріс розгортає альбом, але залишає одну сторінку прикритою долонею. «Дякую, що не питаєш пояснень до кожного малюнка». Вона показує інший ескіз. «А цей можеш критикувати скільки завгодно».',
         },
         {
           requires: ['iris_reflected_on_identity'],
@@ -73,7 +73,7 @@ export const irisVisit: DialogueStory = {
         { id: 'ask-old', label: '«Ти знала колишню власницю?»', next: 'eleanor' },
         {
           id: 'ask-letter',
-          label: '«Я знайшов лист із твоїм ім’ям»',
+          label: '«Тут знайшовся лист із твоїм ім’ям»',
           next: 'letter',
           requires: ['saw_envelope'],
         },
@@ -149,7 +149,7 @@ export const irisVisit: DialogueStory = {
           next: 'respect',
           grants: ['iris_boundary_respected'],
         },
-        { id: 'letter-ask', label: '«Хочеш, щоб я його зберіг?»', next: 'keep' },
+        { id: 'letter-ask', label: '«Хочеш, я його збережу?»', next: 'keep' },
         {
           id: 'letter-pressure',
           label: '«Це важливо. Треба поговорити негайно»',
@@ -176,7 +176,7 @@ export const irisVisit: DialogueStory = {
       id: 'respect',
       speaker: 'Айріс',
       text: '«Дякую». Вона повільно видихає. «Може, я ще зайду. Тут досі пахне папером так само, як раніше».',
-      options: [{ id: 'respect-back', label: '«Буду радий тебе бачити»', next: 'end' }],
+      options: [{ id: 'respect-back', label: '«Заходь, коли захочеться»', next: 'end' }],
     },
     {
       id: 'iris-sketch-mishap',

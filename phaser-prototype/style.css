@@ -1575,3 +1575,78 @@ body,
   margin: 6px 0 12px;
   padding-left: 20px;
 }
+
+/* Playtest mode (/?playtest). */
+.playtest-running .masthead > span,
+.playtest-running .masthead::after {
+  display: none;
+}
+.playtest-choose #enter {
+  display: none;
+}
+.playtest-start {
+  margin-top: 16px;
+  text-align: left;
+}
+.playtest-start ul {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+}
+.playtest-start li {
+  margin-bottom: 6px;
+}
+.playtest-start button,
+.playtest-summary button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1px solid #ba96cf;
+  border-radius: 7px;
+  background: #563b68;
+  color: #fff3df;
+  font: inherit;
+  cursor: pointer;
+}
+.playtest-start .playtest-again,
+.playtest-open {
+  background: transparent;
+}
+.playtest-open {
+  flex: none;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid #80628a;
+  border-radius: 7px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.playtest-summary {
+  width: min(480px, calc(100vw - 32px));
+  border: 1px solid #b7986c;
+  border-radius: 10px;
+  background: #f7efdf;
+  color: #352d29;
+}
+.playtest-summary textarea {
+  box-sizing: border-box;
+  width: 100%;
+  font:
+    14px/1.5 ui-monospace,
+    monospace;
+}
+/* The landscape phone layout has no masthead; keep the summary within reach. */
+@media (orientation: landscape) and (max-height: 550px) {
+  .playtest-open {
+    position: fixed;
+    z-index: 8;
+    top: 52px;
+    left: calc(8px + env(safe-area-inset-left));
+    visibility: visible;
+    background: #241e2eeb;
+    color: #fff3df;
+  }
+}

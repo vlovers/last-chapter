@@ -41,12 +41,12 @@ describe('Day-four Iris remembers the broken seal without inventing consent', ()
     const text = currentNode(irisDecision, reachWelcome(opened)).text;
     expect(text).toContain('порушену печатку');
     expect(text).toContain('ще не знає, хто це зробив');
-    expect(text).not.toContain('Ти зізнався');
+    expect(text).not.toContain('Спершу я чую');
   });
 
   it('remembers an admitted breach rather than asking who opened the letter', () => {
     const text = currentNode(irisDecision, reachWelcome(admitted)).text;
-    expect(text).toContain('Я почула, що ти відкрив лист');
+    expect(text).toContain('Про відкритий лист я почула');
     expect(text).not.toContain('Хтось його відкривав?');
   });
 
@@ -55,7 +55,7 @@ describe('Day-four Iris remembers the broken seal without inventing consent', ()
     const text = currentNode(irisDecision, reachWelcome(flags)).text;
     expect(text).toContain('чому конверт відкритий');
     expect(text).toContain('не про передачу листа');
-    expect(text).not.toContain('Ти сказав, що це мій вибір');
+    expect(text).not.toContain('Спершу ти кажеш, що це мій вибір');
     expect(
       availableOptions(irisDecision, reachWelcome(flags)).map((option) => option.id),
     ).not.toContain('letter');
@@ -64,8 +64,8 @@ describe('Day-four Iris remembers the broken seal without inventing consent', ()
   it('remembers both admitted opening and pressure, even with an old respect flag', () => {
     const flags = [...admitted, 'iris_letter_pressured_day4', 'iris_letter_choice_respected'];
     const text = currentNode(irisDecision, reachWelcome(flags)).text;
-    expect(text).toContain('Ти зізнався, що відкрив його без дозволу');
-    expect(text).toContain('наполягав на передачі Лео');
+    expect(text).toContain('Спершу я чую, що конверт відкрито без дозволу');
+    expect(text).toContain('його треба віддати Лео');
     expect(
       availableOptions(irisDecision, reachWelcome(flags)).map((option) => option.id),
     ).not.toContain('letter');
@@ -124,7 +124,7 @@ describe('Day-four Iris remembers the broken seal without inventing consent', ()
     );
     expect(restored).not.toBeNull();
     expect(currentNode(irisDecision, restored!.dialogue).text).toContain(
-      'Ти вже сказав, що відкрив конверт',
+      'Що конверт відкрито, я вже знаю',
     );
     expect(selectOption(irisDecision, restored!.dialogue, 'letter-back').node).toBe('welcome');
   });
@@ -191,7 +191,7 @@ describe('Day-four Iris remembers the broken seal without inventing consent', ()
       node: 'letter',
     };
     const text = currentNode(irisDecision, legacy).text;
-    expect(text).toContain('вже зізнався, що відкрив лист');
+    expect(text).toContain('Спершу зізнання, а потім — умовляння віддати лист');
     expect(text).toContain('Не починаймо її знову');
     expect(availableOptions(irisDecision, legacy).map((option) => option.id)).toEqual([
       'letter-back',
@@ -219,7 +219,7 @@ describe('Day-four Iris remembers the broken seal without inventing consent', ()
     const breach = selectOption(irisDecision, letter, 'admit-opened');
     const returned = selectOption(irisDecision, breach, 'breach-back');
     expect(returned.flags).toContain('iris_letter_breach_admitted');
-    expect(currentNode(irisDecision, returned).text).toContain('Я почула, що ти відкрив лист');
+    expect(currentNode(irisDecision, returned).text).toContain('Про відкритий лист я почула');
     expect(availableOptions(irisDecision, returned).map((option) => option.id)).not.toContain(
       'letter',
     );

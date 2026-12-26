@@ -728,7 +728,7 @@ export function mountStoryPanels(story: FiveDayStory): () => void {
         }
         if (request.observations) {
           const noticed = element('div', '', 'request-observations');
-          noticed.append(element('strong', 'Що ти помітив'));
+          noticed.append(element('strong', 'Що впадає в око'));
           const list = element('ul', '');
           for (const text of request.observations) list.append(element('li', text));
           if (!request.observations.length)

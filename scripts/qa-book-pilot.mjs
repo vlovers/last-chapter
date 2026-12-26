@@ -27,7 +27,11 @@ const routes = [
     book: 'kitchen',
     manner: ['thomas-book-wrap', 'thomas-book-wrapped-back'],
     answer: ['thomas-return-sorry', 'thomas-return-sorry-back'],
-    expect: { evening: 'Міг сказати', anna: 'почерків там два', finale: 'Попередьте людину' },
+    expect: {
+      evening: 'Можна було сказати',
+      anna: 'почерків там два',
+      finale: 'Попередьте людину',
+    },
     ending: 'Коробку з цвяхами',
   },
   {

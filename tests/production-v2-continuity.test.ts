@@ -51,7 +51,7 @@ describe('Production V2: chronology, letter authorship and evidence boundaries',
       ['welcome', 'letter', 'admit-opened', 'breach-back'],
       ['saw_envelope', 'opened_private_letter'],
     );
-    expect(visit.text).toContain('ти відкрив лист');
+    expect(visit.text).toContain('відкритий лист');
     expect(visit.text).not.toContain('Ти вже розповів');
   });
 

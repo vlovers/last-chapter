@@ -55,10 +55,10 @@ describe('Production V2: public reading and durable final consequences', () => {
   });
 
   it.each([
-    [['opened_private_letter'], 'не зізнався'],
+    [['opened_private_letter'], 'не знає, що це твоя справа'],
     [['opened_private_letter', 'iris_letter_breach_admitted'], 'Айріс знає'],
     [['opened_private_letter', 'final_accepted_consequences'], 'не обіцяла пробачення'],
-    [['opened_private_letter', 'final_letter_kept_private'], 'не зізнався'],
+    [['opened_private_letter', 'final_letter_kept_private'], 'не знає, що це твоя справа'],
     [['final_mutual_conversation'], 'поговорили наодинці'],
     [['final_letter_kept_private'], 'залишила лист у себе'],
   ] as const)('season screen preserves the actual letter history %j', (flags, text) => {

@@ -54,8 +54,19 @@ jobs:
             command: npm run test:browser
           - name: five-day
             command: npm run test:browser:v5
-          - name: polish
-            command: npm run test:browser:polish
+          # The same checks on all four devices, one device per job. In sequence
+          # they took 14.5 of 20 minutes on run 43626025683 and were cancelled at
+          # the limit on 43628228570 and 43630545223 without a failed assertion.
+          - name: polish-desktop
+            command: QA_DEVICE=desktop npm run test:browser:polish
+          - name: polish-tablet
+            command: QA_DEVICE=tablet npm run test:browser:polish
+          - name: polish-mobile
+            command: QA_DEVICE=mobile npm run test:browser:polish
+          - name: polish-compact
+            command: QA_DEVICE=compact npm run test:browser:polish
+          - name: book-pilot
+            command: npm run test:browser:book-pilot && QA_OUTPUT=/tmp/last-chapter-qa/playtest npm run test:browser:playtest
           - name: stabilization
             command: npm run test:browser:stabilization
           - name: mobile
@@ -174,7 +185,7 @@ jobs:
           path: /tmp/last-chapter-qa
           if-no-files-found: ignore
       - name: Upload polish and stabilization evidence
-        if: always() && (matrix.suite.name == 'polish' || matrix.suite.name == 'stabilization')
+        if: always() && (startsWith(matrix.suite.name, 'polish-') || matrix.suite.name == 'stabilization')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: interaction-qa-${{ matrix.suite.name }}

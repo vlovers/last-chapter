@@ -41,7 +41,7 @@ describe('Anna and Thomas final reading continuity', () => {
   });
 
   it.each([
-    ['anna_chairs_player_defended_thomas', 'Ти тоді заступився за Томаса'],
+    ['anna_chairs_player_defended_thomas', 'а ти мені — про Томаса'],
     ['anna_chairs_player_heard_anna', 'Пам’ятаєш, я розповідала про Емму'],
     ['anna_chairs_player_changed_topic', 'Джуліан таки переконав половину класу'],
   ])('remembers player stance in the school reading: %s', (flag, text) => {

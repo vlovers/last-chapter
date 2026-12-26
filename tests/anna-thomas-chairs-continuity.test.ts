@@ -63,8 +63,8 @@ describe('Anna and Thomas chairs continuity', () => {
   });
 
   it.each([
-    ['anna_chairs_player_defended_thomas', 'Ти мене захищав?'],
-    ['anna_chairs_player_heard_anna', 'Ти її вислухав?'],
+    ['anna_chairs_player_defended_thomas', 'То ти за мене заступаєшся?'],
+    ['anna_chairs_player_heard_anna', 'Вона тобі виговорилася?'],
     ['anna_chairs_player_changed_topic', 'Ви говорили про читання?'],
   ])('carries Anna conversation stance into Thomas dialogue: %s', (flag, expected) => {
     const start = {

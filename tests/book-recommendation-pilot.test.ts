@@ -84,7 +84,7 @@ describe('Book recommendation pilot', () => {
     const lighthouse = season('lighthouse', 'explain', 'thomas-return-lighthouse');
     const roads = season('roads', 'explain', 'thomas-return-listen');
 
-    expect(kitchen.thomas).toContain('Міг сказати');
+    expect(kitchen.thomas).toContain('Можна було сказати');
     expect(kitchen.anna).toContain('почерків там два');
     expect(kitchen.finale).toContain('Попередьте людину');
     expect(kitchen.epilogue).toContain('Коробку з цвяхами');
@@ -217,7 +217,9 @@ describe('Iris and Leo talk in front of the player', () => {
     expect(new Set(letters).size).toBe(3);
   });
   it('remembers pressure from Day 2 and Leo’s own promise', () => {
-    expect(at('mutual-offer', ['iris_felt_pressured']).text).toContain('Того разу ти мене квапив');
+    expect(at('mutual-offer', ['iris_felt_pressured']).text).toContain(
+      'Минулого разу було “негайно”',
+    );
     expect(at('mutual-envelope', ['leo_will_offer_choice']).text).toContain('Рішення твоє');
     const dayFour = stageStory('day4-iris');
     expect(

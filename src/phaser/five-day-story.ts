@@ -204,6 +204,9 @@ export class FiveDayStory {
     this.persist();
   }
 
+  get flags(): readonly string[] {
+    return this.chapter.flags;
+  }
   get stage(): ChapterStage {
     return this.chapter.stage;
   }

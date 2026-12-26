@@ -29,7 +29,7 @@ export const maraVisit: DialogueStory = {
         {
           grants: ['mara_buns_thanked'],
           id: 'thank',
-          label: '«Дякую. Я ще й касу не освоїв, а мене вже годують»',
+          label: '«Дякую. Я ще з касою не домовляюся, а мене вже годують»',
           next: 'gift',
         },
       ],
@@ -171,7 +171,7 @@ export const maraVisit: DialogueStory = {
       options: [
         {
           id: 'fiction-boundary',
-          label: '«Я б такого хлопця до себе не пустила»',
+          label: '«Такого хлопця — до себе? Нізащо»',
           next: 'fiction-boundary',
         },
         {
