@@ -36,6 +36,8 @@ export interface DialogueNode {
     readonly unless?: readonly string[];
     readonly text: string;
   }[];
+  /** Short lines for coming back to a hub, so its opening is not repeated word for word. */
+  readonly returnText?: readonly string[];
   readonly mood?: 'quiet' | 'warm' | 'thoughtful' | 'firm' | 'sad' | 'surprised';
   readonly staging?: readonly StageCommand[];
   readonly options: readonly DialogueOption[];
@@ -109,9 +111,24 @@ export function currentNode(story: DialogueStory, state: DialogueState): Dialogu
         !(entry.unless ?? []).some((flag) => flags.has(flag)),
     )
     .map((entry) => entry.text);
-  return variant || afterwords.length
-    ? { ...node, text: [variant?.text ?? node.text, ...afterwords].join('\n\n') }
+  const text = variant?.text ?? returningText(story, node, state) ?? node.text;
+  return text !== node.text || afterwords.length
+    ? { ...node, text: [text, ...afterwords].join('\n\n') }
     : node;
+}
+
+/** Finished topics of this hub are already in the save ledger; nothing new is stored. */
+function returningText(
+  story: DialogueStory,
+  node: DialogueNode,
+  state: DialogueState,
+): string | undefined {
+  if (!node.returnText?.length) return undefined;
+  const prefix = `[${JSON.stringify(node.id)},`;
+  const visits = (restoreDialogueProgress(story, state).completed ?? []).filter((key) =>
+    key.startsWith(prefix),
+  ).length;
+  return visits ? node.returnText[(visits - 1) % node.returnText.length] : undefined;
 }
 
 function completionKey(node: DialogueNode, option: DialogueOption, flags: ReadonlySet<string>) {
@@ -291,6 +308,7 @@ export function validateDialogue(story: DialogueStory): readonly string[] {
     if (!node.id.trim()) errors.push('Empty node id');
     if (!node.speaker.trim()) errors.push(`Empty speaker: ${node.id}`);
     if (!node.text.trim()) errors.push(`Empty text: ${node.id}`);
+    if (node.returnText?.some((text) => !text.trim())) errors.push(`Empty return text: ${node.id}`);
     for (const error of validateStaging(node.staging ?? [])) errors.push(`${node.id}: ${error}`);
     const conditionalFlagSets = new Set<string>();
     const earlierAuthoredConditions: string[][] = [];

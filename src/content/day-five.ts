@@ -13,6 +13,7 @@ import { workshopPhotoNodes, workshopPhotoOption } from './workshop-photo';
 import { maraWindowFinalNodes } from './mara-window-table';
 import { leoNightCourseFinalNodes, leoNightCourseFinalOption } from './leo-night-course-final';
 import { saturdayPlansNodes, saturdayPlansOption } from './saturday-plans-final';
+import { windowTalkNodes, windowTalkOptions } from './window-talk';
 import { counterEncountersNodes, counterEncountersOption } from './counter-encounters';
 import { frankShopNodes, frankShopOption } from './frank-shop-evening';
 import { readerDebatesNodes, readerDebatesOption } from './reader-debates-final';
@@ -42,6 +43,11 @@ export const finalReading: DialogueStory = {
     },
     {
       id: 'gathering',
+      returnText: [
+        'Елеонора рахує стільці, збивається на Френкові й починає спочатку.',
+        'Хтось сміється біля вікна. Елеонора підливає чаю, не питаючи, чия чашка.',
+        '«Не стій, — каже Елеонора. — Вечір сам себе не вислухає».',
+      ],
       speaker: 'Елеонора',
       text: '«Пані Міллер і Нора вже сперечаються про фінал детективу. Анна принесла цілу коробку закладок, а Френк встиг перевірити її лапою. Якщо так піде далі, нам знадобиться ще один стіл». Елеонора підсуває стілець до вікна.',
       textWhen: [
@@ -2078,7 +2084,7 @@ export const finalReading: DialogueStory = {
       options: [
         {
           id: 'mutual',
-          label: 'Запропонувати приватну розмову, якщо обоє згодні',
+          label: '«Айріс, Лео сказав, що готовий поговорити. Якщо ти теж»',
           next: 'mutual',
           requires: ['iris_letter_choice_respected', 'leo_open_to_conversation'],
           unless: [
@@ -2116,11 +2122,12 @@ export const finalReading: DialogueStory = {
     {
       id: 'mutual',
       speaker: 'Оповідач',
-      text: 'Айріс і Лео виходять у тихий внутрішній дворик. Мара знає, що вони вирішили поговорити, і не просить переказувати їй чужі слова. Коли вони повертаються, ніхто не ставить запитань. Деякі розмови важливі саме тому, що залишаються приватними.',
+      text: 'Лео вже тримає куртку. «Можемо вийти у двір». Айріс дивиться на темне скло, потім на тебе. «Не треба у двір. Я сім років уявляла цю розмову без свідків і щоразу в ній програвала. Нехай хтось побуде поруч». Мара мовчки забирає чашки й відводить решту гостей до лампи.',
       options: [
+        ...windowTalkOptions,
         {
           id: 'mutual-back',
-          label: 'Дати їм простір і повернутися до гостей',
+          label: 'Залишити їх удвох і повернутися до гостей',
           next: 'gathering',
           grants: ['final_mutual_conversation'],
         },
@@ -2517,6 +2524,7 @@ export const finalReading: DialogueStory = {
     ...maraWindowFinalNodes,
     ...leoNightCourseFinalNodes,
     ...saturdayPlansNodes,
+    ...windowTalkNodes,
     ...counterEncountersNodes,
     ...frankShopNodes,
     ...readerDebatesNodes,
@@ -3288,8 +3296,16 @@ export const finalReading: DialogueStory = {
           text: 'Айріс забирає конверт і виходить раніше за інших. Вона почула правду, але не обіцяла пробачення. Лео не йде за нею: це не його рішення. Мара збирає чашки, Анна залишає записку про наступну зустріч, а Френк займає тепле місце біля каси. Завтра книгарня знову відчиниться, навіть якщо деякі розмови ще не завершені.',
         },
         {
+          requires: ['final_mutual_witnessed'],
+          text: 'Анна дочитує уривок, і ніхто не поспішає вставати. Айріс вкладає лист між сторінками альбому, до ескізів, які ще не закінчила. Лео тримає двері, поки Мара шукає рукавиці в його кишенях. «Зелена, — каже вона вже з порога. — Серйозно?» Елеонора зачиняє касу. Синій відбиток пальця на підвіконні ти вирішуєш не витирати.',
+        },
+        {
+          requires: ['final_mutual_interrupted'],
+          text: 'Наприкінці читання Айріс і Лео сидять по різні боки столу. Коли ти підходиш із чаєм, обоє замовкають — ввічливо, але замовкають. Мара гасить свічку. Айріс прощається з Анною, з Елеонорою, з Френком, а тобі киває від дверей.',
+        },
+        {
           requires: ['final_mutual_conversation'],
-          text: 'Наприкінці читання Айріс і Лео сидять по різні боки столу. Вони вже поговорили у дворі. Ніхто не питає, про що. Мара гасить свічку й допомагає Лео знайти рукавиці у його ж кишені. Айріс прощається з Анною. Елеонора зачиняє касу, а Френк вкладається на аркуш із датою наступної зустрічі.',
+          text: 'Наприкінці читання Айріс і Лео сидять по різні боки столу. Вони вже поговорили біля вікна. Ніхто не питає, про що. Мара гасить свічку й допомагає Лео знайти рукавиці у його ж кишені. Айріс прощається з Анною. Елеонора зачиняє касу, а Френк вкладається на аркуш із датою наступної зустрічі.',
         },
         {
           requires: ['final_accepted_consequences'],

@@ -23,6 +23,11 @@ export const leoVisit: DialogueStory = {
     },
     {
       id: 'greet',
+      returnText: [
+        '«У тебе годинник відстає на дві хвилини», — каже Лео. І одразу: «Мовчу».',
+        'Лео складає бланк учетверо, а тоді розгортає знову.',
+        '«Маю ще хвилин десять», — каже Лео й, звісно, перевіряє.',
+      ],
       mood: 'warm',
       staging: [
         { kind: 'face', actor: 'visitor', direction: 'left' },

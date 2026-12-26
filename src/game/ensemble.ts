@@ -112,6 +112,11 @@ const rules: readonly {
   },
   {
     stage: 'day5-reading',
+    node: /^final-reader-audio/,
+    scene: placed(reading, seat('ruth', 508, 222, 'left')),
+  },
+  {
+    stage: 'day5-reading',
     node: /^final-counter-/,
     scene: placed(
       reading,
