@@ -14,13 +14,27 @@ export async function revealAnswer(page, button) {
   }
   throw new Error('Answer page did not become visible');
 }
+/** The control a player would use next while looking for a reply that is not on screen. */
+export async function nextChoiceScreen(page, visited) {
+  const control = (id) => page.locator(`#choices button[data-choice="${id}"]`);
+  const more = control('__more_choices');
+  const back = control('__place_back');
+  const last = (await more.count()) && (await more.innerText()).includes('↩');
+  if ((await more.count()) && !(last && (await back.count()))) return more;
+  if (await back.count()) return back;
+  for (const id of ['window', 'table', 'counter'].map((place) => '__place_' + place)) {
+    if (visited.has(id) || !(await control(id).count())) continue;
+    visited.add(id);
+    return control(id);
+  }
+  return more;
+}
 export async function chooseById(page, id, { touch = false } = {}) {
-  for (let i = 0; i < 40; i++) {
+  const visited = new Set();
+  for (let i = 0; i < 60; i++) {
     await waitForDialogue(page);
     const button = page.locator(`#choices button[data-choice="${id}"]`);
-    const target = (await button.count())
-      ? button
-      : page.locator('#choices button[data-choice="__more_choices"]');
+    const target = (await button.count()) ? button : await nextChoiceScreen(page, visited);
     assert.equal(await target.count(), 1, 'Choice reachable through pages: ' + id);
     await revealAnswer(page, target);
     // The measured pager already fits complete answers. Avoid extra scrolling

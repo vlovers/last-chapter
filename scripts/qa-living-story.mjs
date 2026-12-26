@@ -199,7 +199,7 @@ try {
     );
     await page.keyboard.press('Escape');
     await page.locator('#catalog-toggle').click();
-    assert.equal(await page.locator('.story-book').count(), 5);
+    assert.equal(await page.locator('.story-book').count(), 8);
     await shot(`${viewport.width}-catalog`);
     await page.keyboard.press('Escape');
     await page.locator('#journal-toggle').click();

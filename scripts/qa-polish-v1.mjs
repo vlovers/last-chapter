@@ -244,7 +244,7 @@ try {
     // A shortest valid narrative route is computed in the pure engine; every
     // choice is then made through the real UI and persisted by the running game.
     const visited = ['miller']; // Completed through the real UI before Mara's optional scene.
-    for (let step = 0; step < 19; step++) {
+    for (let step = 0; step < 20; step++) {
       const plan = await page.evaluate(async () => {
         const { stageStory, chooseChapterOption } = await import('/src/game/chapter.ts');
         const { availableOptions } = await import('/src/game/dialogue.ts');
@@ -319,7 +319,7 @@ try {
       await page.keyboard.press('Escape');
     }
     assert.equal(visited.at(-1), 'season-complete');
-    assert.equal(new Set(visited).size, 19);
+    assert.equal(new Set(visited).size, 20);
     assert.equal((await sceneSnapshot(page)).failed, false);
     results.push({ device, dimensions, visited });
     await clickStoryContinue(page);

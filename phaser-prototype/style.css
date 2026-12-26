@@ -1566,3 +1566,12 @@ body,
     border-radius: 8px;
   }
 }
+
+/* What the bookseller noticed before recommending a book. */
+.request-observations {
+  margin-top: 12px;
+}
+.request-observations ul {
+  margin: 6px 0 12px;
+  padding-left: 20px;
+}
