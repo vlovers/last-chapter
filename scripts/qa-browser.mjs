@@ -1,3 +1,14 @@
+/**
+ * Hosted runners render in software: several animated games at once slow each
+ * other past honest timeouts. There, run the same cases one after another.
+ */
+export async function runCases(cases, run) {
+  if (!process.env.CI) return Promise.all(cases.map(run));
+  const results = [];
+  for (const item of cases) results.push(await run(item));
+  return results;
+}
+
 // This fixture owns the entire QA CLI process and its browser server.
 // Keep cleanup bounded, while allowing any original assertion to escape finally.
 export async function launchQaBrowser(

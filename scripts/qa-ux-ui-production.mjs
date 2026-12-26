@@ -81,7 +81,7 @@ try {
       'Greeting action invents no speech',
     );
     await choose('town');
-    const words = '«Я тільки приїхав. Тут усі так уважно стежать одне за одним?»';
+    const words = '«Я в місті перший день. Тут усі так уважно стежать одне за одним?»';
     assert.equal(await page.locator('#player-turn').count(), 1);
     await page.waitForFunction(
       (expected) => document.querySelector('#player-turn p')?.textContent === expected,

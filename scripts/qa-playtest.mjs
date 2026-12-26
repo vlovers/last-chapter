@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { launchQaBrowser } from './qa-browser.mjs';
+import { launchQaBrowser, runCases } from './qa-browser.mjs';
 import { chooseById } from './qa-dialogue.mjs';
 
 /** The tester's path: open the link, jump to Thomas, choose, copy the summary, leave no trace. */
@@ -97,13 +97,14 @@ async function run([width, height]) {
 }
 
 try {
-  const results = await Promise.all(
+  const results = await runCases(
     [
       [1440, 900],
       [390, 844],
       [320, 568],
       [844, 390],
-    ].map(run),
+    ],
+    run,
   );
   await writeFile(`${output}/results.json`, JSON.stringify({ results }, null, 2));
 } finally {

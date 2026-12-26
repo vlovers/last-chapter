@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { launchQaBrowser } from './qa-browser.mjs';
+import { launchQaBrowser, runCases } from './qa-browser.mjs';
 import { chooseById, readReply } from './qa-dialogue.mjs';
 
 /**
@@ -159,7 +159,7 @@ async function play(route) {
 }
 
 try {
-  const results = await Promise.all(routes.map(play));
+  const results = await runCases(routes, play);
   await writeFile(`${output}/results.json`, JSON.stringify({ results }, null, 2));
 } finally {
   await fixture.close();
