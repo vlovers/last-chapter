@@ -1,6 +1,7 @@
 import { quietEvening } from '../content/quiet-evening';
 import { finalReading } from '../content/day-five';
 import { leoDecision } from '../content/day-four-leo';
+import { preparationEvening } from '../content/preparation-evening';
 import { maraDecision } from '../content/day-four-mara';
 import { irisDecision } from '../content/day-four-iris';
 import { bookClub } from '../content/book-club';
@@ -39,6 +40,7 @@ export type ChapterStage =
   | 'day4-iris'
   | 'day4-mara'
   | 'day4-leo'
+  | 'day4-evening'
   | 'day4-complete'
   | 'day5-reading'
   | 'season-complete';
@@ -80,6 +82,8 @@ export const stageStory = (stage: ChapterStage): DialogueStory => {
       return irisDecision;
     case 'day4-mara':
       return maraDecision;
+    case 'day4-evening':
+      return preparationEvening;
     case 'day4-leo':
     case 'day4-complete':
       return leoDecision;
@@ -282,6 +286,34 @@ export function finishFourthDay(state: ChapterState): ChapterState {
     ...state,
     stage: 'day4-complete',
     flags: [...new Set([...state.flags, ...state.dialogue.flags])],
+  };
+}
+
+/** After Leo's visit the neighbours help prepare the shop for the reading. */
+export function startPreparationEvening(state: ChapterState): ChapterState {
+  if (state.stage !== 'day4-leo') throw new Error('Finish Leo first');
+  if (availableOptions(leoDecision, state.dialogue).length)
+    throw new Error('Finish the conversation');
+  const flags = [...new Set([...state.flags, ...state.dialogue.flags])];
+  return {
+    ...state,
+    stage: 'day4-evening',
+    flags,
+    dialogue: { ...startDialogue(preparationEvening), flags },
+  };
+}
+
+/** Reach the ordinary Day 4 checkpoint, whose saved node belongs to Leo's story. */
+export function finishPreparationEvening(state: ChapterState): ChapterState {
+  if (state.stage !== 'day4-evening') throw new Error('Prepare the shop first');
+  if (availableOptions(preparationEvening, state.dialogue).length)
+    throw new Error('Finish preparing the shop');
+  const flags = [...new Set([...state.flags, ...state.dialogue.flags, 'evening_preparation_done'])];
+  return {
+    ...state,
+    stage: 'day4-complete',
+    flags,
+    dialogue: { node: 'end', flags, history: [], completed: [], pending: [] },
   };
 }
 

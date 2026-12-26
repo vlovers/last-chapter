@@ -38,6 +38,7 @@ const order: readonly ChapterStage[] = [
   'day4-iris',
   'day4-mara',
   'day4-leo',
+  'day4-evening',
   'day4-complete',
   'day5-reading',
   'season-complete',
@@ -92,7 +93,7 @@ describe('canonical Phaser story bridge', () => {
     expect(story.stage).toBe('miller');
     expect(values.get(SAVE_KEY)).toBe(encodeSave(state));
   });
-  it('plays all 19 canonical stages through the Phaser bridge', () => {
+  it('plays all 20 canonical stages through the Phaser bridge', () => {
     const story = new FiveDayStory();
     for (const stage of order) {
       expect(story.stage).toBe(stage);
@@ -116,7 +117,7 @@ describe('canonical Phaser story bridge', () => {
     const inspection = story.inspect('shelves');
     expect(inspection?.speaker).toBe('Книжкові полиці');
     expect(story.notes.some((note) => note.includes('полиці'))).toBe(true);
-    expect(story.catalog('all')).toHaveLength(5);
+    expect(story.catalog('all')).toHaveLength(8);
     expect(story.catalog('mystery').length).toBeGreaterThan(0);
     expect(story.catalog('literary').length).toBeGreaterThan(0);
     expect(story.progress.find((day) => day.status === 'current')?.day).toBe(1);

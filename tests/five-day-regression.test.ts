@@ -60,6 +60,7 @@ describe('five-day story stage progression', () => {
         'day4-iris',
         'day4-mara',
         'day4-leo',
+        'day4-evening',
         'day4-complete',
         'day5-reading',
         'season-complete',

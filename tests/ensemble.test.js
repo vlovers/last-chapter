@@ -3,7 +3,7 @@ import { stageStory } from '../src/game/chapter';
 import { actorForSpeaker, ensembleFocus, ensembleFor } from '../src/game/ensemble';
 import { canStand, distance, findPath } from '../public/phaser-prototype/world.js';
 
-const groups = ['book-club', 'quiet-evening', 'day5-reading'];
+const groups = ['book-club', 'quiet-evening', 'day4-evening', 'day5-reading'];
 const scenes = groups.flatMap((stage) =>
   stageStory(stage).nodes.map((node) => ({ stage, node, scene: ensembleFor(stage, node.id) })),
 );

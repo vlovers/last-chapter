@@ -48,6 +48,18 @@ const reading: EnsembleScene = {
   ],
 };
 
+/** Everyone who came to help the evening before. */
+const preparing: EnsembleScene = {
+  player: HOST,
+  seats: [
+    seat('eleanor', 252, 210, 'right'),
+    seat('thomas', 300, 206, 'right'),
+    seat('anna', 346, 236, 'left'),
+    seat('mara', 396, 222, 'left'),
+    seat('nora', 474, 240, 'left'),
+  ],
+};
+
 const placed = (scene: EnsembleScene, ...moved: EnsembleSeat[]): EnsembleScene => {
   const ids = new Set(moved.map((item) => item.id));
   return { ...scene, seats: [...scene.seats.filter((item) => !ids.has(item.id)), ...moved] };
@@ -116,6 +128,16 @@ const rules: readonly {
     scene: placed(reading, seat('ruth', 508, 222, 'left')),
   },
   {
+    stage: 'day4-evening',
+    node: /^final-counter-/,
+    scene: placed(preparing, ...counterGuests, seat('anna', 432, 246, 'left')),
+  },
+  {
+    stage: 'day4-evening',
+    node: /^(prep-end)$/,
+    scene: NOBODY,
+  },
+  {
     stage: 'day5-reading',
     node: /^final-counter-/,
     scene: placed(
@@ -132,6 +154,7 @@ export function ensembleFor(stage: ChapterStage, node: string): EnsembleScene {
   const rule = rules.find((item) => item.stage === stage && item.node.test(node));
   if (rule) return rule.scene;
   if (stage === 'book-club') return club;
+  if (stage === 'day4-evening') return preparing;
   if (stage === 'day5-reading') return reading;
   return NOBODY;
 }

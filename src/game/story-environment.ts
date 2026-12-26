@@ -20,6 +20,7 @@ const schedule: Record<ChapterStage, readonly [StoryTime, StoryWeather]> = {
   'day4-iris': ['morning', 'cloudy'],
   'day4-mara': ['day', 'clear'],
   'day4-leo': ['dusk', 'clear'],
+  'day4-evening': ['night', 'clear'],
   'day4-complete': ['night', 'clear'],
   'day5-reading': ['dusk', 'clear'],
   'season-complete': ['night', 'clear'],

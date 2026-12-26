@@ -1,4 +1,5 @@
 import type { ChapterState } from './chapter';
+import { thomasBookEpilogue, thomasBookFlag, thomasBooks } from '../content/thomas-book';
 
 export interface SeasonEnding {
   readonly title: string;
@@ -43,6 +44,11 @@ export function seasonEnding(state: Pick<ChapterState, 'flags'>): SeasonEnding {
   // Independent plans can coexist: supporting Iris must not erase Mara's future,
   // and neither choice should remove the bookstore's next book-club meeting.
   const epilogue = [
+    ...(flags.has('thomas_book_returned')
+      ? thomasBooks
+          .filter((book) => flags.has(thomasBookFlag(book)))
+          .map((book) => thomasBookEpilogue[book])
+      : []),
     ...(flags.has('final_school_chairs_time_agreed')
       ? [
           'Анна й Томас домовилися поговорити вдома після читання. Він вимкнув звук робочих дзвінків. Стільці не стали приводом купувати ще одну річ замість розмови.',

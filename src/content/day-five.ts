@@ -1,4 +1,4 @@
-import type { DialogueStory } from '../game/dialogue';
+import type { DialogueOption, DialogueStory } from '../game/dialogue';
 import { readingProgramNodes, readingProgramOption } from './reading-program';
 import { schoolReadingFollowupNodes, schoolReadingFollowupOption } from './school-reading-followup';
 import { paperStudyNodes, paperStudyOption } from './paper-study';
@@ -13,6 +13,7 @@ import { workshopPhotoNodes, workshopPhotoOption } from './workshop-photo';
 import { maraWindowFinalNodes } from './mara-window-table';
 import { leoNightCourseFinalNodes, leoNightCourseFinalOption } from './leo-night-course-final';
 import { saturdayPlansNodes, saturdayPlansOption } from './saturday-plans-final';
+import { thomasFinaleNodes, thomasFinaleOption } from './thomas-book';
 import { windowTalkNodes, windowTalkOptions } from './window-talk';
 import { counterEncountersNodes, counterEncountersOption } from './counter-encounters';
 import { frankShopNodes, frankShopOption } from './frank-shop-evening';
@@ -25,6 +26,12 @@ import {
   noraMillerCinemaFinalOption,
   millerCinemaFinalOption,
 } from './nora-miller-cinema-final';
+
+/** Saves that reached Day 5 before the preparation evening existed keep these scenes. */
+const beforePreparationEvening = (option: DialogueOption): DialogueOption => ({
+  ...option,
+  unless: [...(option.unless ?? []), 'evening_preparation_done'],
+});
 
 /** Фінальний день першого сезону. Рішення людей важливіші за чужу цікавість. */
 export const finalReading: DialogueStory = {
@@ -154,6 +161,7 @@ export const finalReading: DialogueStory = {
         },
       ],
       options: [
+        thomasFinaleOption,
         readingProgramOption,
         schoolReadingFollowupOption,
         {
@@ -256,8 +264,8 @@ export const finalReading: DialogueStory = {
         },
         leoNightCourseFinalOption,
         saturdayPlansOption,
-        counterEncountersOption,
-        frankShopOption,
+        beforePreparationEvening(counterEncountersOption),
+        beforePreparationEvening(frankShopOption),
         readerDebatesOption,
         irisCoverFinalOption,
         irisEvidenceFinalOption,
@@ -2525,6 +2533,7 @@ export const finalReading: DialogueStory = {
     ...leoNightCourseFinalNodes,
     ...saturdayPlansNodes,
     ...windowTalkNodes,
+    ...thomasFinaleNodes,
     ...counterEncountersNodes,
     ...frankShopNodes,
     ...readerDebatesNodes,

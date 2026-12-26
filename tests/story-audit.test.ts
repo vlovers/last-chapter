@@ -24,6 +24,7 @@ const playable: readonly ChapterStage[] = [
   'day4-iris',
   'day4-mara',
   'day4-leo',
+  'day4-evening',
   'day5-reading',
 ];
 

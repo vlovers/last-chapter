@@ -1,3 +1,4 @@
+import { choiceScreens, isNavigation, reveal } from './browse-choices';
 import { expect, vi } from 'vitest';
 import { FiveDayStory } from '../../src/phaser/five-day-story';
 import { stageStory, type ChapterState } from '../../src/game/chapter';
@@ -202,25 +203,17 @@ export function createNarrativeHarness(legacy = false) {
   };
   const allChoices = () => {
     const ids: string[] = [];
-    const pages = new Set<string>();
-    for (let page = 0; page < 100; page++) {
-      const view = game.open();
+    const before = storage.get(SAVE_KEY);
+    for (const view of choiceScreens(game)) {
       expect(view.choices.length, `${game.stage}: choice screen overflow`).toBeLessThanOrEqual(4);
-      const key = JSON.stringify(view.choices.map((choice) => choice.id));
-      if (pages.has(key)) return ids;
-      pages.add(key);
-      for (const choice of view.choices) {
-        if (choice.id !== '__more_choices') {
-          expect(ids, 'Duplicate paginated option').not.toContain(choice.id);
-          ids.push(choice.id);
-        }
+      for (const { id } of view.choices) {
+        if (isNavigation(id)) continue;
+        expect(ids, 'Duplicate paginated option').not.toContain(id);
+        ids.push(id);
       }
-      if (!view.choices.some((choice) => choice.id === '__more_choices')) return ids;
-      const before = storage.get(SAVE_KEY);
-      game.choose('__more_choices');
-      expect(storage.get(SAVE_KEY), 'Pagination changed story progress').toBe(before);
     }
-    throw new Error('Pagination loop exceeded budget');
+    expect(storage.get(SAVE_KEY), 'Browsing changed story progress').toBe(before);
+    return ids;
   };
   const restore = () => {
     const before = chapter();
@@ -260,9 +253,9 @@ export function createNarrativeHarness(legacy = false) {
       expect(allChoices(), `${game.stage}/${before?.dialogue.node}: unavailable ${id}`).toContain(
         id,
       );
-      for (let page = 0; page < 100; page++) {
+      if (reveal(game, id)) {
         const view = game.open();
-        if (view.choices.some((choice) => choice.id === id)) {
+        {
           trace.push({
             stage: game.stage,
             node: before?.dialogue.node ?? stageStory('miller').start,
@@ -281,8 +274,6 @@ export function createNarrativeHarness(legacy = false) {
           restore();
           return;
         }
-        if (!view.choices.some((choice) => choice.id === '__more_choices')) break;
-        game.choose('__more_choices');
       }
       throw new Error('Could not select ' + id);
     },

@@ -1,4 +1,5 @@
 import type { DialogueStory } from '../game/dialogue';
+import { thomasBookNodes, thomasEnvelopeOption, thomasOrderOption } from './thomas-book';
 
 /** Thomas's counseling is private. The player can challenge gossip without learning confidential details. */
 export const thomasVisit: DialogueStory = {
@@ -35,6 +36,8 @@ export const thomasVisit: DialogueStory = {
         },
       ],
       options: [
+        thomasEnvelopeOption,
+        thomasOrderOption,
         {
           id: 'repair',
           topic: 'thomas-lamp',
@@ -105,6 +108,7 @@ export const thomasVisit: DialogueStory = {
         { id: 'finish', label: 'Подякувати за візит', next: 'end' },
       ],
     },
+    ...thomasBookNodes,
     {
       id: 'thomas-chairs',
       speaker: 'Томас',

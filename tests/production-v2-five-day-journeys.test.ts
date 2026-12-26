@@ -1,5 +1,6 @@
 import journeyFixture from './fixtures/production-v2-journeys.json';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { reveal } from './helpers/browse-choices';
 import { FiveDayStory } from '../src/phaser/five-day-story';
 import { decodeSave, SAVE_KEY } from '../src/game/save';
 
@@ -38,18 +39,8 @@ describe('Release: ten complete journeys with restoration at every choice', () =
         const route = scenario.overrides[stage] ?? journeys.common[stage];
         expect(route, 'Missing stage ' + stage).toBeDefined();
         for (const id of route!) {
-          let found = false;
-          for (let page = 0; page < 40; page++) {
-            const view = story.open();
-            expect(view.choices.length).toBeLessThanOrEqual(4);
-            if (view.choices.some((choice) => choice.id === id)) {
-              found = true;
-              break;
-            }
-            if (!view.choices.some((choice) => choice.id === '__more_choices')) break;
-            story.choose('__more_choices');
-          }
-          expect(found, scenario.id + ' / ' + stage + ' / ' + id).toBe(true);
+          expect(reveal(story, id), scenario.id + ' / ' + stage + ' / ' + id).toBe(true);
+          expect(story.open().choices.length).toBeLessThanOrEqual(4);
           story.choose(id);
           const raw = storage.get(SAVE_KEY)!;
           expect(decodeSave(raw), stage + ' / ' + id).not.toBeNull();

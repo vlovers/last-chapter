@@ -24,7 +24,8 @@ import {
   chooseChapterOption,
   finishSecondDay,
   finishThirdDay,
-  finishFourthDay,
+  startPreparationEvening,
+  finishPreparationEvening,
   finishSeason,
   startBookClub,
   exploreAfterBookClub,
@@ -40,6 +41,13 @@ import {
 } from '../game/chapter';
 import { availableOptions, currentNode } from '../game/dialogue';
 import { decodeSave, encodeSave, isNewerSaveVersion, SAVE_KEY } from '../game/save';
+import { thomasObservations } from '../content/thomas-book';
+import {
+  byImportance,
+  gatheringPlace,
+  gatheringPlaces,
+  type GatheringPlace,
+} from '../game/gathering-places';
 import { castMember } from '../game/cast';
 import { actorForSpeaker, ensembleFocus, ensembleFor } from '../game/ensemble';
 import { seasonEnding } from '../game/endings';
@@ -67,6 +75,7 @@ const stagePeople: Partial<Record<ChapterStage, { name: string; actor: string | 
   'day4-iris': { name: 'Айріс', actor: 'iris' },
   'day4-mara': { name: 'Мара', actor: 'mara' },
   'day4-leo': { name: 'Лео', actor: 'leo' },
+  'day4-evening': { name: 'Приготування до читань', actor: null },
   'day5-reading': { name: 'Вечір історій', actor: null },
 };
 
@@ -94,7 +103,8 @@ const sequence: Partial<
   'quiet-evening': { label: 'Завершити третій день', next: finishThirdDay },
   'day4-iris': { label: 'Зустріти Мару', next: advanceToDayFourMara },
   'day4-mara': { label: 'Зустріти Лео', next: advanceToDayFourLeo },
-  'day4-leo': { label: 'Завершити четвертий день', next: finishFourthDay },
+  'day4-leo': { label: 'Підготувати книгарню до завтра', next: startPreparationEvening },
+  'day4-evening': { label: 'Завершити четвертий день', next: finishPreparationEvening },
   'day5-reading': { label: 'Завершити перший сезон', next: finishSeason },
 };
 const dayOf = (stage: ChapterStage): number =>
@@ -104,7 +114,7 @@ const dayOf = (stage: ChapterStage): number =>
       ? 2
       : ['eleanor', 'thomas', 'nora', 'book-club', 'quiet-evening', 'day3-complete'].includes(stage)
         ? 3
-        : ['day4-iris', 'day4-mara', 'day4-leo', 'day4-complete'].includes(stage)
+        : ['day4-iris', 'day4-mara', 'day4-leo', 'day4-evening', 'day4-complete'].includes(stage)
           ? 4
           : 5;
 
@@ -139,6 +149,8 @@ export class FiveDayStory {
   private serviceReadFailed = false;
   private choicePage = 0;
   private choicePageKey = '';
+  /** Which part of the room the player has joined during the finale. Not saved. */
+  private place: GatheringPlace | null = null;
   constructor() {
     let saved: ChapterState | null = null;
     try {
@@ -285,6 +297,12 @@ export class FiveDayStory {
           asked: this.service.asked.includes(this.stage),
           customer: this.visitor,
           prompt: currentNode(stageStory(this.stage), this.chapter.dialogue).text,
+          observations:
+            this.stage === 'thomas'
+              ? thomasObservations
+                  .filter((item) => this.chapter.flags.includes(item.flag))
+                  .map((item) => item.text)
+              : null,
         }
       : null;
   }
@@ -455,6 +473,12 @@ export class FiveDayStory {
           label: 'Прибрати після клубу й оглянути книгарню',
         });
     }
+    const atGathering = this.stage === 'day5-reading' && node.id === 'gathering';
+    if (this.stage !== 'day5-reading') this.place = null;
+    if (atGathering) {
+      const grouped = this.gatheringChoices(choices);
+      if (grouped) return this.present(node, grouped);
+    }
     const pageKey = this.stage + ':' + node.id + ':' + choices.map((choice) => choice.id).join(',');
     if (this.choicePageKey !== pageKey) {
       this.choicePageKey = pageKey;
@@ -482,6 +506,12 @@ export class FiveDayStory {
         : []),
       ...(this.choicePage === 0 && pinnedClose ? [pinnedClose] : []),
     ];
+    return this.present(node, visibleChoices);
+  }
+  private present<T extends { readonly id: string; readonly label: string }>(
+    node: ReturnType<typeof currentNode>,
+    visibleChoices: readonly T[],
+  ) {
     const member = castMember(node.speaker);
     return {
       beat: `${this.stage}:${node.id}:${this.chapter.dialogue.history.length}`,
@@ -496,6 +526,47 @@ export class FiveDayStory {
       portrait: member?.id === 'mara' ? '/art/bookshop/mara.svg' : (member?.portrait ?? ''),
     };
   }
+  /**
+   * A crowded evening is offered as places in the room. Small evenings, and
+   * places with a handful of replies, stay on one screen of at most four buttons.
+   */
+  private gatheringChoices<T extends { readonly id: string; readonly label: string }>(
+    choices: readonly T[],
+  ) {
+    const close = choices.filter((choice) => choice.id === 'close');
+    const topics = byImportance(choices.filter((choice) => choice.id !== 'close'));
+    if (topics.length <= 3) {
+      this.place = null;
+      return [...topics, ...close];
+    }
+    const open = gatheringPlaces.filter(({ id }) =>
+      topics.some((choice) => gatheringPlace(choice.id) === id),
+    );
+    if (this.place && !open.some(({ id }) => id === this.place)) this.place = null;
+    if (!this.place)
+      return [
+        ...open.map(({ id, label }) => ({
+          id: `__place_${id}`,
+          label,
+          delivery: 'action' as const,
+        })),
+        ...close,
+      ];
+    const here = topics.filter((choice) => gatheringPlace(choice.id) === this.place);
+    const back = { id: '__place_back', label: 'Повернутися до зали', delivery: 'action' as const };
+    if (here.length <= 3) return [...here, back];
+    const pages = Math.ceil(here.length / 2);
+    this.choicePage = Math.min(this.choicePage, pages - 1);
+    return [
+      ...here.slice(this.choicePage * 2, this.choicePage * 2 + 2),
+      {
+        id: '__more_choices',
+        label: this.choicePage < pages - 1 ? 'Озирнутися ще' : '↩ На початок',
+        delivery: 'action' as const,
+      },
+      back,
+    ];
+  }
   choose(id: string) {
     const restarting = id === '__restart' && this.stage === 'season-complete';
     const chapterBeforeRestart = restarting ? this.chapter : null;
@@ -505,8 +576,22 @@ export class FiveDayStory {
       if (!visible.some((choice) => choice.id === '__more_choices'))
         throw new Error('No additional dialogue choices');
       const options = availableOptions(stageStory(this.stage), this.chapter.dialogue);
-      const { pageCount } = paginateChoices(this.stage, this.chapter.dialogue.node, options);
+      const browsingRoom =
+        this.stage === 'day5-reading' && this.chapter.dialogue.node === 'gathering' && this.place;
+      const pageCount = browsingRoom
+        ? Math.ceil(
+            options.filter(
+              (option) => option.id !== 'close' && gatheringPlace(option.id) === this.place,
+            ).length / 2,
+          )
+        : paginateChoices(this.stage, this.chapter.dialogue.node, options).pageCount;
       this.choicePage = this.choicePage < pageCount - 1 ? this.choicePage + 1 : 0;
+      return this.open();
+    } else if (id.startsWith('__place_')) {
+      if (!this.open().choices.some((choice) => choice.id === id))
+        throw new Error('This part of the room is not available');
+      this.place = id === '__place_back' ? null : (id.slice('__place_'.length) as GatheringPlace);
+      this.choicePage = 0;
       return this.open();
     } else if (id === '__explore_after_club') {
       this.chapter = exploreAfterBookClub(this.chapter);

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { stageStory, type ChapterStage } from '../src/game/chapter';
 import { availableOptions, startDialogue, type DialogueState } from '../src/game/dialogue';
 import { encodeSave, SAVE_KEY } from '../src/game/save';
+import { choiceScreens } from './helpers/browse-choices';
 import { FiveDayStory } from '../src/phaser/five-day-story';
 
 const activeStages = [
@@ -19,29 +20,22 @@ const activeStages = [
   'day4-iris',
   'day4-mara',
   'day4-leo',
+  'day4-evening',
   'day5-reading',
 ] as const satisfies readonly ChapterStage[];
 
 function collectVisibleReplies(session: FiveDayStory, stage: string, node: string) {
-  const seenPages = new Set<string>();
-  const replies: string[] = [];
-  let cycled = false;
-  for (let index = 0; index < 100; index++) {
-    const ids = session.open().choices.map((choice) => choice.id);
-    const signature = JSON.stringify(ids);
-    if (seenPages.has(signature)) {
-      cycled = true;
-      break;
-    }
-    seenPages.add(signature);
+  const replies = new Set<string>();
+  for (const view of choiceScreens(session)) {
+    const ids = view.choices.map((choice) => choice.id);
     expect(ids.length, `${stage}/${node}: too many visible buttons`).toBeLessThanOrEqual(4);
     expect(new Set(ids).size, `${stage}/${node}: duplicate buttons`).toBe(ids.length);
-    replies.push(...ids.filter((id) => !id.startsWith('__')));
-    if (!ids.includes('__more_choices')) return replies;
-    session.choose('__more_choices');
+    for (const id of ids.filter((id) => !id.startsWith('__'))) {
+      expect(replies.has(id), `${stage}/${node}: repeated reply ${id}`).toBe(false);
+      replies.add(id);
+    }
   }
-  expect(cycled, `${stage}/${node}: pagination did not return to the first page`).toBe(true);
-  return replies;
+  return [...replies];
 }
 
 afterEach(() => vi.unstubAllGlobals());

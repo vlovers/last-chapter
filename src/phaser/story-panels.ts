@@ -698,7 +698,7 @@ export function mountStoryPanels(story: FiveDayStory): () => void {
         result.setAttribute('role', 'status');
         result.append(
           element('p', reaction.text),
-          element('strong', reaction.accepted ? 'Замовлення виконано' : 'Шукаємо далі'),
+          element('strong', reaction.accepted ? 'Книжку взято' : 'Не цього разу'),
         );
         if (reaction.accepted) {
           const resume = element('button', 'Продовжити розмову');
@@ -725,6 +725,14 @@ export function mountStoryPanels(story: FiveDayStory): () => void {
             panel.querySelector<HTMLButtonElement>('.panel-close')?.focus();
           });
           brief.append(clarify);
+        }
+        if (request.observations) {
+          brief.append(element('strong', 'Що ти помітив'));
+          const noticed = element('ul', '', 'request-observations');
+          for (const text of request.observations) noticed.append(element('li', text));
+          if (!request.observations.length)
+            noticed.append(element('li', 'Поки що тільки те, що він сказав сам.'));
+          brief.append(noticed);
         }
         panel.append(brief);
       }

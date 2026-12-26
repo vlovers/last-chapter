@@ -1,5 +1,7 @@
 import type { ChapterStage } from '../game/chapter';
-export type Fit = 'excellent' | 'alternative' | 'unexpected' | 'poor';
+import { thomasBookFlag, thomasBooks } from './thomas-book';
+/** `open`: the outcome depends on the reader, so no book is ranked. */
+export type Fit = 'excellent' | 'alternative' | 'unexpected' | 'poor' | 'open';
 export interface RequestContext {
   readonly question: string;
   readonly answer: string;
@@ -13,7 +15,31 @@ export interface CustomerOrderDefinition extends RequestContext {
   readonly decline: string;
 }
 // Existing accepted books, branches and receipt flags are the narrative authority.
-const copy: Record<'miller' | 'mara' | 'anna', RequestContext> = {
+const copy: Record<'miller' | 'mara' | 'anna' | 'thomas', RequestContext> = {
+  thomas: {
+    question: '«Після чого ти останнього разу не міг заснути?»',
+    answer:
+      '«Після роману про човен. Я все чекав, що він нарешті відчалить». Томас знизує плечима. «Тепер на маяки теж дивлюся з підозрою».',
+    reactions: {
+      lamps: { fit: 'open', text: 'Томас одразу шукає в книжці помилку. І, здається, знаходить.' },
+      kitchen: { fit: 'open', text: 'Томас сміється з першого абзацу, а на другому перестає.' },
+      lighthouse: { fit: 'open', text: 'Томас читає перше речення вголос, а друге — вже мовчки.' },
+      letters: { fit: 'open', text: 'Томас гортає сторінки: «Їй хтось відповів?»' },
+      roads: { fit: 'open', text: 'Томас веде пальцем уздовж недомальованої дороги.' },
+      orchard: {
+        fit: 'unexpected',
+        text: '«Детективи в нас читає Анна. Каже, я псую кінцівки, бо завжди дивлюся, де в них щиток». Він повертає книжку на полицю.',
+      },
+      witnesses: {
+        fit: 'unexpected',
+        text: '«Шестеро людей щось бачили й кожен розповідає своє?» Томас віддає книжку надто швидко. «Цього мені й у місті вистачає».',
+      },
+      station: {
+        fit: 'unexpected',
+        text: '«Триста тридцять шість сторінок? Я їх до весни читатиму. А Лео образиться, якщо дізнається, що я взяв його станцію».',
+      },
+    },
+  },
   miller: {
     question: '«Вам ближча тиха загадка чи суперечливі свідчення?»',
     answer:
@@ -106,5 +132,17 @@ export const customerOrders: readonly CustomerOrderDefinition[] = [
       { book: 'witnesses', choice: 'mystery', receipt: 'anna_chose_mystery' },
     ],
     decline: '«Для нашої розмови в класі я шукаю інше. Є ще варіанти?»',
+  },
+  {
+    id: 'order_thomas_day3',
+    stage: 'thomas',
+    node: 'thomas-order',
+    ...copy.thomas,
+    choices: thomasBooks.map((book) => ({
+      book,
+      choice: `thomas-give-${book}`,
+      receipt: thomasBookFlag(book),
+    })),
+    decline: '«Мабуть, не зараз». Томас повертає книжку.',
   },
 ];
