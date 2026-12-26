@@ -118,24 +118,9 @@ const dayOf = (stage: ChapterStage): number =>
           ? 4
           : 5;
 
-/**
- * Keep the finale's closing action one tap away without hiding optional
- * conversations. Other dialogue screens retain their three-choice pages.
- */
-function paginateChoices<T extends { readonly id: string }>(
-  stage: ChapterStage,
-  nodeId: string,
-  choices: readonly T[],
-) {
-  const pinnedClose =
-    stage === 'day5-reading' && nodeId === 'gathering'
-      ? choices.find((choice) => choice.id === 'close')
-      : undefined;
-  const pageable = pinnedClose ? choices.filter((choice) => choice.id !== 'close') : choices;
-  const firstPageSize = pinnedClose ? 2 : 3;
-  const pageCount =
-    pageable.length <= firstPageSize ? 1 : 1 + Math.ceil((pageable.length - firstPageSize) / 3);
-  return { pinnedClose, pageable, firstPageSize, pageCount };
+/** Dialogue screens show three replies and a pager, or up to three without one. */
+function pagesOfChoices(count: number): number {
+  return count <= 3 ? 1 : Math.ceil(count / 3);
 }
 
 export class FiveDayStory {
@@ -475,27 +460,17 @@ export class FiveDayStory {
     }
     const atGathering = this.stage === 'day5-reading' && node.id === 'gathering';
     if (this.stage !== 'day5-reading') this.place = null;
-    if (atGathering) {
-      const grouped = this.gatheringChoices(choices);
-      if (grouped) return this.present(node, grouped);
-    }
+    if (atGathering) return this.present(node, this.gatheringChoices(choices));
     const pageKey = this.stage + ':' + node.id + ':' + choices.map((choice) => choice.id).join(',');
     if (this.choicePageKey !== pageKey) {
       this.choicePageKey = pageKey;
       this.choicePage = 0;
     }
-    const { pinnedClose, pageable, firstPageSize, pageCount } = paginateChoices(
-      this.stage,
-      node.id,
-      choices,
-    );
+    const pageCount = pagesOfChoices(choices.length);
     this.choicePage = Math.min(this.choicePage, pageCount - 1);
-    const offset = this.choicePage === 0 ? 0 : firstPageSize + (this.choicePage - 1) * 3;
-    const pageSize = this.choicePage === 0 ? firstPageSize : 3;
-    // Never exceed four mobile buttons. Only the gathering pins "finish";
-    // all optional replies remain in their original order on subsequent pages.
+    // Never exceed four mobile buttons; replies keep their authored order.
     const visibleChoices = [
-      ...pageable.slice(offset, offset + pageSize),
+      ...choices.slice(this.choicePage * 3, this.choicePage * 3 + 3),
       ...(pageCount > 1
         ? [
             {
@@ -504,7 +479,6 @@ export class FiveDayStory {
             },
           ]
         : []),
-      ...(this.choicePage === 0 && pinnedClose ? [pinnedClose] : []),
     ];
     return this.present(node, visibleChoices);
   }
@@ -584,7 +558,7 @@ export class FiveDayStory {
               (option) => option.id !== 'close' && gatheringPlace(option.id) === this.place,
             ).length / 2,
           )
-        : paginateChoices(this.stage, this.chapter.dialogue.node, options).pageCount;
+        : pagesOfChoices(options.length);
       this.choicePage = this.choicePage < pageCount - 1 ? this.choicePage + 1 : 0;
       return this.open();
     } else if (id.startsWith('__place_')) {

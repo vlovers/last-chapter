@@ -607,7 +607,7 @@ try {
         await page
           .getByRole('button', { name: 'Запропонувати «Скляна станція»', exact: true })
           .click();
-        await page.getByText('Шукаємо далі', { exact: true }).waitFor();
+        await page.getByText('Не цього разу', { exact: true }).waitFor();
         const save = await page.evaluate(() => localStorage.getItem('last-chapter:save:v1'));
         await page.reload();
         await page.getByRole('button', { name: 'Відчинити книгарню' }).click();
@@ -620,7 +620,7 @@ try {
         anna: 'Мапи незавершених доріг',
       }[plan.stage];
       await page.getByRole('button', { name: `Запропонувати «${title}»`, exact: true }).click();
-      await page.getByText('Замовлення виконано', { exact: true }).waitFor();
+      await page.getByText('Книжку взято', { exact: true }).waitFor();
       await shot(page, `order-${plan.stage}`);
       orders.push({
         stage: plan.stage,

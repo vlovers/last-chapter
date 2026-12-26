@@ -59,6 +59,14 @@ These are not reading times and not evidence of enjoyment.
 
 `npm run test:browser:book-pilot` plays three routes from Thomas's visit to the epilogue at 1440×900, 390×844 and 844×390, with a mid-evening reload. `QA_VIDEO=1` records them. `tests/book-recommendation-pilot.test.ts` plays three whole seasons, reloading after every answer.
 
+## Screens
+
+| Same evening, another book                                             | Everyone at the finale                               | Iris and Leo                                        |
+| ---------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------- |
+| ![Thomas returns the book](pilot-2026-12/evening-kitchen-returned.png) | ![Finale](pilot-2026-12/finale-everyone-present.png) | ![By the window](pilot-2026-12/iris-leo-window.png) |
+
+Phones: [portrait](pilot-2026-12/mobile-lighthouse-finale.png), [landscape](pilot-2026-12/landscape-roads-anna.png).
+
 ## Open
 
 - The prose needs an independent Ukrainian editor.

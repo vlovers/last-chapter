@@ -520,6 +520,8 @@ class Bookshop extends Phaser.Scene {
       skip.textContent = 'Завершити дію';
       skip.addEventListener('click', () => this.director.finish(), { once: true });
       this.dialogue.element.querySelector('.dialogue-title').append(skip);
+      // Keyboard focus stays inside the dialogue while the action plays.
+      skip.focus({ preventScroll: true });
       this.dialogue.element.dataset.staging = 'true';
       this.director.play(node.beat, node.staging, () => {
         this.dialogue.element.querySelector('#stage-skip')?.remove();
